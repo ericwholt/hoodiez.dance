@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Class In Session — Check Back Soon | Hoodiez</title>
+  <meta name="description" content="No Hoodiez K-pop dance class is posted right now. Check back soon for the next one — and catch a look at our recent classes. All proceeds support Hoodiez' trip to South Korea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      /* ── Cleaned 8-bit palette (shared with index.html) ── */
+      --bg-deep: #050505;
+      --bg-mid: #30303c;
+      --mint: #00fce4;
+      --mint-light: #c0fcf0;
+      --pink: #f0a8e2;          /* the real accent pink */
+      --cream: #fcf0c0;
+      --shadow-teal: #6c9c9c;   /* the muted offset-shadow color */
+      --stamp-red: #ff2d55;
+      --white: #ffffff;
+      --white-muted: #c0fcf0;   /* mint-tinted body text on dark */
+      --ink: #050505;           /* dark text on cream/mint surfaces */
+      --pixel-shadow: 6px 6px 0 0 var(--shadow-teal);
+      --pixel-border: 3px solid var(--ink);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pixel { font-family: 'Press Start 2P', system-ui, monospace; letter-spacing: 0.02em; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 252, 228, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(48, 48, 60, 0.35), transparent 45%),
+        var(--bg-deep);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      image-rendering: pixelated;
+    }
+
+    /* CRT scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(0, 0, 0, 0.08) 3px
+      );
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+    }
+
+    /* ── Starfield ── */
+    .starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--mint-light);
+      box-shadow: 0 0 0 1px rgba(192, 252, 240, 0.18);
+      animation: twinkle var(--dur, 3s) steps(3) infinite alternate;
+      opacity: 0;
+    }
+    .star.pink { background: var(--pink); box-shadow: 0 0 0 1px rgba(240, 168, 226, 0.25); }
+    .star.cream { background: var(--cream); box-shadow: 0 0 0 1px rgba(252, 240, 192, 0.25); }
+    @keyframes twinkle {
+      0% { opacity: 0.1; transform: scale(0.8); }
+      100% { opacity: var(--max-opacity, 0.8); transform: scale(1.2); }
+    }
+
+    /* ── Fade-up ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Layout ── */
+    .container { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* ── Wordmark ── */
+    .wordmark { text-align: center; margin-bottom: 1.75rem; }
+    .wordmark__name {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: clamp(1.4rem, 7vw, 2.4rem);
+      color: var(--cream);
+      text-shadow: 4px 4px 0 var(--pink);
+      letter-spacing: 0.04em;
+    }
+    .wordmark__sub {
+      display: block;
+      margin-top: 0.7rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: var(--mint-light);
+    }
+
+    /* ── Standby hero ── */
+    .standby {
+      position: relative;
+      text-align: center;
+      padding: 2.5rem 1.5rem 2.25rem;
+      background: var(--bg-mid);
+      border: var(--pixel-border);
+      border-color: var(--mint);
+      box-shadow: var(--pixel-shadow);
+      overflow: hidden;
+    }
+    /* faint "Zzz" sleep motif in the corner — the page is napping between classes */
+    .standby::before {
+      content: 'Z z z';
+      position: absolute;
+      top: -1.25rem; right: -0.25rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 3.5rem;
+      color: rgba(192, 252, 240, 0.12);
+      pointer-events: none;
+      transform: rotate(8deg);
+    }
+    .standby__stamp {
+      display: inline-block;
+      transform: rotate(-6deg);
+      font-family: 'Press Start 2P', system-ui, monospace;
+      color: var(--stamp-red);
+      background: rgba(5, 5, 5, 0.3);
+      border: 4px solid var(--stamp-red);
+      padding: 0.7rem 1.1rem 0.6rem;
+      font-size: clamp(0.8rem, 4vw, 1.25rem);
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.3), 6px 6px 0 0 rgba(5, 5, 5, 0.5);
+      text-shadow: 2px 2px 0 rgba(5, 5, 5, 0.65);
+      margin-bottom: 1.5rem;
+      /* Hold the stamp hidden until the section scrolls into view, then slam it in.
+         Without this gate the animation runs during the parent's opacity:0 fade-in
+         and finishes before it's visible. */
+      animation: stampIn 0.55s var(--ease-out) 0.2s both;
+      animation-play-state: paused;
+    }
+    .standby.visible .standby__stamp { animation-play-state: running; }
+    @keyframes stampIn {
+      0% { opacity: 0; transform: rotate(-6deg) scale(2.2); }
+      100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+    }
+    .standby__title {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: clamp(1.1rem, 5vw, 1.7rem);
+      line-height: 1.35;
+      color: var(--cream);
+      text-shadow: 3px 3px 0 var(--pink);
+      margin-bottom: 1rem;
+    }
+    .standby__text {
+      color: var(--white-muted);
+      font-size: 1.05rem;
+      max-width: 46ch;
+      margin: 0 auto 1.5rem;
+    }
+    .standby__text strong { color: #f0a8e2; }
+
+    /* "Now loading" pixel bar */
+    .loadbar {
+      max-width: 320px;
+      margin: 0 auto 1.5rem;
+    }
+    .loadbar__label {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: var(--mint-light);
+      margin-bottom: 0.5rem;
+    }
+    .loadbar__label::after {
+      content: '';
+      animation: dots 1.4s steps(4) infinite;
+    }
+    @keyframes dots {
+      0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } 100% { content: ''; }
+    }
+    .loadbar__track {
+      height: 18px;
+      background: var(--bg-mid);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 0 var(--ink);
+      padding: 2px;
+      display: flex;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .loadbar__fill {
+      flex: 1;
+      background:
+        repeating-linear-gradient(90deg, var(--mint) 0 6px, transparent 6px 10px);
+      animation: march 0.8s linear infinite;
+    }
+    @keyframes march {
+      from { background-position: 0 0; }
+      to { background-position: 10px 0; }
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.95rem 1.75rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      background: var(--cream);
+      border: var(--pixel-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s linear, box-shadow 0.08s linear, background 0.15s;
+      box-shadow: var(--pixel-shadow);
+      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .cta-btn svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 0.4rem; }
+    .cta-btn:hover { background: var(--mint); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 0 var(--shadow-teal); }
+    .cta-btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 0 var(--shadow-teal); }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Notify-me capture ── */
+    .notify { max-width: 440px; margin: 0 auto 1rem; }
+    .notify__prompt {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: var(--mint-light);
+      margin-bottom: 0.65rem;
+    }
+    .notify__row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+    .notify__input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 0.8rem 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 0 var(--mint);
+      outline: none;
+      transition: box-shadow 0.12s, background 0.15s;
+    }
+    .notify__input:focus { background: var(--white); box-shadow: 3px 3px 0 0 var(--pink); }
+    .notify__input::placeholder { color: rgba(5, 5, 5, 0.45); }
+    .notify__btn { flex: 0 0 auto; font-size: 0.7rem; padding: 0.8rem 1.1rem; }
+    .notify__btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: var(--pixel-shadow); }
+    .notify__msg {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.55rem;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      min-height: 1.2em;
+      margin-top: 0.75rem;
+    }
+    .notify__msg.ok { color: var(--mint-light); }
+    .notify__msg.err { color: #ffd2dc; }
+    .notify.is-done .notify__row, .notify.is-done .notify__prompt { display: none; }
+
+    .standby__ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.04em;
+      color: var(--mint-light);
+      text-decoration: none;
+      border-bottom: 2px solid var(--pink);
+      padding-bottom: 2px;
+    }
+    .standby__ig:hover { color: var(--cream); }
+    .standby__ig svg { width: 14px; height: 14px; }
+
+    /* ── Previous classes gallery ── */
+    .past {
+      margin-top: 3rem;
+    }
+    .past__heading {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.95rem;
+      text-align: center;
+      color: var(--cream);
+      text-shadow: 3px 3px 0 var(--pink);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+    .past__sub {
+      text-align: center;
+      color: var(--white-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    .past__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 620px) {
+      .past__grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+    }
+
+    .past-card {
+      background: var(--bg-mid);
+      border: 2px solid var(--mint);
+      box-shadow: 4px 4px 0 0 var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .past-card__media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--ink);
+      overflow: hidden;
+    }
+    .past-card__media video,
+    .past-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.2) brightness(0.78);
+    }
+    .past-card__badge {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-7deg);
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.08em;
+      color: var(--stamp-red);
+      background: rgba(5, 5, 5, 0.55);
+      border: 2px solid var(--stamp-red);
+      padding: 0.3rem 0.45rem;
+      text-shadow: 1px 1px 0 rgba(5, 5, 5, 0.7);
+      pointer-events: none;
+    }
+    .past-card__body { padding: 0.85rem 0.8rem 1rem; }
+    .past-card__title {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.62rem;
+      line-height: 1.45;
+      color: var(--mint-light);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .past-card__meta {
+      font-size: 0.8rem;
+      color: var(--white-muted);
+      line-height: 1.4;
+    }
+    .past-card__meta span { display: block; color: var(--cream); }
+
+    /* ── Fundraiser callout (reused) ── */
+    .mystery-card {
+      position: relative;
+      margin: 3rem 0 0;
+      padding: 1.75rem 1.5rem 1.5rem;
+      background: #f0a8e2;
+      color: var(--ink);
+      border: var(--pixel-border);
+      box-shadow: 6px 6px 0 0 #c7fffa;
+      overflow: hidden;
+    }
+    .mystery-card::before {
+      content: '?';
+      position: absolute;
+      top: -2.5rem; right: -1.25rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 11rem; line-height: 1;
+      color: rgba(5, 5, 5, 0.16);
+      pointer-events: none;
+    }
+    .mystery-card__eyebrow {
+      display: inline-block;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      background: #c7fffa;
+      padding: 0.4rem 0.7rem;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 0 var(--ink);
+      margin-bottom: 1rem;
+    }
+    .mystery-card__title {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 1.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--mint-light);
+    }
+    .mystery-card__text { color: var(--ink); font-size: 0.95rem; margin-bottom: 1.25rem; font-weight: 500; }
+    .mystery-card__text strong { color: var(--bg-mid); }
+    .mystery-card__ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 1rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.7rem;
+      color: var(--cream);
+      text-decoration: none;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      transition: transform 0.08s linear, box-shadow 0.08s linear;
+      box-shadow: 4px 4px 0 0 var(--shadow-teal);
+    }
+    .mystery-card__ig:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--shadow-teal); }
+    .mystery-card__ig:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--shadow-teal); }
+    .mystery-card__ig svg { width: 18px; height: 18px; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 3rem 0 1rem;
+      color: var(--mint-light);
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.25rem 1rem 3rem; }
+      .standby { padding: 2rem 1rem 1.75rem; }
+      .mystery-card__title { font-size: 1.1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .standby__stamp, .loadbar__fill, .loadbar__label::after, .star { animation: none !important; }
+      .fade-up { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="starfield" id="starfield"></div>
+
+<div class="container">
+
+  <!-- Wordmark -->
+  <header class="wordmark fade-up">
+    <span class="wordmark__name">HOODIEZ</span>
+    <span class="wordmark__sub">K-POP DANCE CLASSES</span>
+  </header>
+
+  <!-- Standby hero -->
+  <section class="standby fade-up">
+    <div class="standby__stamp">NO CLASS IN SESSION</div>
+    <h1 class="standby__title" aria-label="Check back soon for the next class">Check Back Soon<br>For The Next Class</h1>
+    <p class="standby__text">We're cooking up the next routine right now. <strong>Drop back here soon</strong> to grab your spot &mdash; or follow along so you hear about it first.</p>
+
+    <div class="loadbar" aria-hidden="true">
+      <div class="loadbar__label pixel">NEXT CLASS LOADING</div>
+      <div class="loadbar__track"><div class="loadbar__fill"></div></div>
+    </div>
+
+    <!-- Notify-me capture (posts to /api/notify -> Google Sheet "Notify" tab) -->
+    <form class="notify" id="notifyForm" novalidate>
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="text" name="_hp" id="notifyHp" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="notify__prompt pixel">Get pinged when it drops</p>
+      <div class="notify__row">
+        <label class="visually-hidden" for="notifyEmail">Email address</label>
+        <input class="notify__input" type="email" id="notifyEmail" name="email" placeholder="you@email.com" required autocomplete="email" inputmode="email">
+        <button class="cta-btn notify__btn" type="submit" id="notifyBtn">Notify Me</button>
+      </div>
+      <p class="notify__msg" id="notifyMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <a class="standby__ig" href="https://www.instagram.com/hoodiez.workshop/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+      or follow @hoodiez.workshop
+    </a>
+  </section>
+
+  <!-- Previous classes gallery -->
+  <section class="past fade-up">
+    <h2 class="past__heading">Recent Classes</h2>
+    <p class="past__sub">A look back at routines we've already danced.</p>
+    <div class="past__grid">
+
+      <article class="past-card">
+        <div class="past-card__media">
+          <video src="/past/illit.mp4" poster="/past/illit.jpg" autoplay muted playsinline preload="none" aria-label="It's Me by ILLIT class flyer"></video>
+          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
+        </div>
+        <div class="past-card__body">
+          <p class="past-card__title">It's Me &mdash; ILLIT</p>
+          <p class="past-card__meta"><span>May 28, 2026</span>w/ Isabella Icelene &middot; Moveir Dance Studio</p>
+        </div>
+      </article>
+
+      <article class="past-card">
+        <div class="past-card__media">
+          <img src="/past/stickwithyou.jpg" alt="Stick With You by TXT class flyer" loading="lazy">
+          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
+        </div>
+        <div class="past-card__body">
+          <p class="past-card__title">"Stick With You" &mdash; TXT</p>
+          <p class="past-card__meta"><span>May 14, 2026</span>w/ Isabella &middot; Moveir Dance Studio</p>
+        </div>
+      </article>
+
+      <article class="past-card">
+        <div class="past-card__media">
+          <video src="/past/nessa.mp4" poster="/past/nessa.jpg" autoplay muted playsinline preload="none" aria-label="Golden from KPop Demon Hunters class flyer"></video>
+          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
+        </div>
+        <div class="past-card__body">
+          <p class="past-card__title">"Golden" &mdash; KPDH</p>
+          <p class="past-card__meta"><span>April 18, 2026</span>w/ Nessa Maria &amp; Isabella &middot; Expressions, GR</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- South Korea Fundraiser Callout -->
+  <aside class="mystery-card fade-up" aria-label="Hoodiez South Korea fundraiser">
+    <span class="mystery-card__eyebrow">Fundraiser</span>
+    <h2 class="mystery-card__title">Dancing Our Way to South Korea</h2>
+    <p class="mystery-card__text"><strong>Every class</strong> helps send Hoodiez to <strong>South Korea</strong>, the home of K-pop. Catch the next one and dance the group one step closer.</p>
+    <a class="mystery-card__ig" href="https://www.instagram.com/hoodiez.workshop/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+      Follow the Journey
+    </a>
+  </aside>
+
+  <footer class="footer">
+    &copy; 2026 Hoodiez
+  </footer>
+
+</div>
+
+<script>
+  // ── Pixel stars ──
+  (function() {
+    const field = document.getElementById('starfield');
+    const count = Math.min(140, Math.floor(window.innerWidth * window.innerHeight / 7000));
+    const tints = ['', 'pink', 'cream', '', '', ''];
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      const tint = tints[Math.floor(Math.random() * tints.length)];
+      s.className = 'star' + (tint ? ' ' + tint : '');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--dur', (2 + Math.random() * 4).toFixed(1) + 's');
+      s.style.setProperty('--max-opacity', (0.5 + Math.random() * 0.5).toFixed(2));
+      s.style.animationDelay = (Math.random() * 5).toFixed(1) + 's';
+      if (Math.random() > 0.75) s.style.width = s.style.height = '5px';
+      field.appendChild(s);
+    }
+  })();
+
+  // ── Fade-up on scroll ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Notify-me form ──
+  (function () {
+    const form = document.getElementById('notifyForm');
+    if (!form) return;
+    const input = document.getElementById('notifyEmail');
+    const btn = document.getElementById('notifyBtn');
+    const msg = document.getElementById('notifyMsg');
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setMsg(text, kind) {
+      msg.textContent = text;
+      msg.className = 'notify__msg' + (kind ? ' ' + kind : '');
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        setMsg('Please enter a valid email.', 'err');
+        input.focus();
+        return;
+      }
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = 'Sending…';
+      setMsg('', '');
+      try {
+        const res = await fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, _hp: document.getElementById('notifyHp').value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'failed');
+        form.classList.add('is-done');
+        setMsg("You're on the list! We'll ping you when the next class drops.", 'ok');
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = original;
+        setMsg(err.message && err.message !== 'failed' ? err.message : 'Could not add you right now. Please try again.', 'err');
+      }
+    });
+  })();
+
+  // ── Lazy-load gallery videos (preload="none" + play once visible) ──
+  const vids = document.querySelectorAll('.past-card__media video');
+  const vidObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const v = e.target;
+        v.play().catch(() => {}); // autoplay may be blocked; poster/first frame still shows
+        obs.unobserve(v);
+      }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(v => vidObserver.observe(v));
+</script>
+
+</body>
+</html>
