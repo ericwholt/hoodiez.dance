@@ -3,32 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>No Class In Session — Check Back Soon | Hoodiez</title>
-  <meta name="description" content="No Hoodiez K-pop dance class is posted right now. Check back soon for the next one — and catch a look at our recent classes. All proceeds support Hoodiez' trip to South Korea.">
+  <title>Drip - ATEEZ K-Pop Dance Class - Hoodiez</title>
+  <meta name="description" content="Drip - ATEEZ K-pop dance class. December 4, 2026 at Moveir Dance Studio in Wyoming, MI. Beginner/intermediate, all levels welcome, ages 13+, $15.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      /* ── Cleaned 8-bit palette (shared with index.html) ── */
+      /* Six-color palette sampled from the hero image, excluding the bottom logo */
       --bg-deep: #050505;
       --bg-mid: #30303c;
+      --bg-card: #30303c;
       --mint: #00fce4;
       --mint-light: #c0fcf0;
-      --pink: #f0a8e2;          /* the real accent pink */
+      --pink: #6c9c9c;
+      --pink-light: #c0fcf0;
       --cream: #fcf0c0;
-      --shadow-teal: #6c9c9c;   /* the muted offset-shadow color */
-      --stamp-red: #ff2d55;
+      --cream-light: #fcf0c0;
+      --green: #00fce4;
+      --green-light: #c0fcf0;
+      --gold: #fcf0c0;
+      --input-filled: #e6f2ff;
       --white: #ffffff;
-      --white-muted: #c0fcf0;   /* mint-tinted body text on dark */
-      --ink: #050505;           /* dark text on cream/mint surfaces */
-      --pixel-shadow: 6px 6px 0 0 var(--shadow-teal);
+      --white-muted: #c0fcf0;
+      --ink: #050505; /* dark text on cream/mint cards */
+      /* Pixel-game tokens */
+      --pixel-shadow-pink: 6px 6px 0 0 #6c9c9c;
+      --pixel-shadow-mint: 6px 6px 0 0 #6c9c9c;
+      --pixel-shadow-cream: 6px 6px 0 0 #30303c;
+      --pixel-shadow-ink: 4px 4px 0 0 #050505;
       --pixel-border: 3px solid var(--ink);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 8-bit utility: pixel font + crisp rendering */
     .pixel { font-family: 'Press Start 2P', system-ui, monospace; letter-spacing: 0.02em; }
 
     html { scroll-behavior: smooth; }
@@ -46,7 +55,7 @@
       image-rendering: pixelated;
     }
 
-    /* CRT scanline overlay */
+    /* CRT scanline overlay: subtle */
     body::after {
       content: '';
       position: fixed;
@@ -64,328 +73,208 @@
       opacity: 0.55;
     }
 
-    /* ── Starfield ── */
-    .starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    /* ── Starfield background ── */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .star {
       position: absolute;
-      width: 3px; height: 3px;
+      width: 3px;
+      height: 3px;
       background: var(--mint-light);
       box-shadow: 0 0 0 1px rgba(192, 252, 240, 0.18);
       animation: twinkle var(--dur, 3s) steps(3) infinite alternate;
       opacity: 0;
     }
-    .star.pink { background: var(--pink); box-shadow: 0 0 0 1px rgba(240, 168, 226, 0.25); }
+    .star.pink { background: var(--pink-light); box-shadow: 0 0 0 1px rgba(192, 252, 240, 0.2); }
     .star.cream { background: var(--cream); box-shadow: 0 0 0 1px rgba(252, 240, 192, 0.25); }
+
     @keyframes twinkle {
       0% { opacity: 0.1; transform: scale(0.8); }
       100% { opacity: var(--max-opacity, 0.8); transform: scale(1.2); }
     }
 
-    /* ── Fade-up ── */
-    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    /* ── Fade-up animation ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* ── Layout ── */
-    .container { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-
-    /* ── Wordmark ── */
-    .wordmark { text-align: center; margin-bottom: 1.75rem; }
-    .wordmark__name {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: clamp(1.4rem, 7vw, 2.4rem);
-      color: var(--cream);
-      text-shadow: 4px 4px 0 var(--pink);
-      letter-spacing: 0.04em;
-    }
-    .wordmark__sub {
-      display: block;
-      margin-top: 0.7rem;
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.25em;
-      color: var(--mint-light);
-    }
-
-    /* ── Standby hero ── */
-    .standby {
+    .container {
       position: relative;
-      text-align: center;
-      padding: 2.5rem 1.5rem 2.25rem;
-      background: var(--bg-mid);
-      border: var(--pixel-border);
-      border-color: var(--mint);
-      box-shadow: var(--pixel-shadow);
-      overflow: hidden;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
     }
-    /* faint "Zzz" sleep motif in the corner — the page is napping between classes */
-    .standby::before {
-      content: 'Z z z';
-      position: absolute;
-      top: -1.25rem; right: -0.25rem;
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 3.5rem;
-      color: rgba(192, 252, 240, 0.12);
-      pointer-events: none;
-      transform: rotate(8deg);
-    }
-    .standby__stamp {
-      display: inline-block;
-      transform: rotate(-6deg);
-      font-family: 'Press Start 2P', system-ui, monospace;
-      color: var(--stamp-red);
-      background: rgba(5, 5, 5, 0.3);
-      border: 4px solid var(--stamp-red);
-      padding: 0.7rem 1.1rem 0.6rem;
-      font-size: clamp(0.8rem, 4vw, 1.25rem);
-      letter-spacing: 0.06em;
-      box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.3), 6px 6px 0 0 rgba(5, 5, 5, 0.5);
-      text-shadow: 2px 2px 0 rgba(5, 5, 5, 0.65);
-      margin-bottom: 1.5rem;
-      /* Hold the stamp hidden until the section scrolls into view, then slam it in.
-         Without this gate the animation runs during the parent's opacity:0 fade-in
-         and finishes before it's visible. */
-      animation: stampIn 0.55s var(--ease-out) 0.2s both;
-      animation-play-state: paused;
-    }
-    .standby.visible .standby__stamp { animation-play-state: running; }
-    @keyframes stampIn {
-      0% { opacity: 0; transform: rotate(-6deg) scale(2.2); }
-      100% { opacity: 1; transform: rotate(-6deg) scale(1); }
-    }
-    .standby__title {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: clamp(1.1rem, 5vw, 1.7rem);
-      line-height: 1.35;
-      color: var(--cream);
-      text-shadow: 3px 3px 0 var(--pink);
-      margin-bottom: 1rem;
-    }
-    .standby__text {
-      color: var(--white-muted);
-      font-size: 1.05rem;
-      max-width: 46ch;
-      margin: 0 auto 1.5rem;
-    }
-    .standby__text strong { color: #f0a8e2; }
 
-    /* "Now loading" pixel bar */
-    .loadbar {
-      max-width: 320px;
-      margin: 0 auto 1.5rem;
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 0 0 1.5rem;
     }
-    .loadbar__label {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.12em;
-      color: var(--mint-light);
-      margin-bottom: 0.5rem;
+
+    .hero__flyer {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 4px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        0 0 0 4px var(--mint),
+        0 0 0 8px var(--ink),
+        var(--pixel-shadow-pink);
+      image-rendering: pixelated;
     }
-    .loadbar__label::after {
-      content: '';
-      animation: dots 1.4s steps(4) infinite;
-    }
-    @keyframes dots {
-      0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } 100% { content: ''; }
-    }
-    .loadbar__track {
-      height: 18px;
-      background: var(--bg-mid);
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 0 var(--ink);
-      padding: 2px;
-      display: flex;
-      gap: 2px;
-      overflow: hidden;
-    }
-    .loadbar__fill {
-      flex: 1;
-      background:
-        repeating-linear-gradient(90deg, var(--mint) 0 6px, transparent 6px 10px);
-      animation: march 0.8s linear infinite;
-    }
-    @keyframes march {
-      from { background-position: 0 0; }
-      to { background-position: 10px 0; }
+
+    .hero__cta-row {
+      margin-top: 1.5rem;
     }
 
     .cta-btn {
       display: inline-block;
       padding: 0.95rem 1.75rem;
       font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       letter-spacing: 0.04em;
       color: var(--ink);
       background: var(--cream);
       border: var(--pixel-border);
+      border-radius: 0;
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.08s linear, box-shadow 0.08s linear, background 0.15s;
-      box-shadow: var(--pixel-shadow);
+      box-shadow: var(--pixel-shadow-pink);
       text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
     }
-    .cta-btn svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 0.4rem; }
-    .cta-btn:hover { background: var(--mint); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 0 var(--shadow-teal); }
-    .cta-btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 0 var(--shadow-teal); }
 
-    .visually-hidden {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    .cta-btn:hover {
+      background: var(--mint);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 0 #6c9c9c;
     }
 
-    /* ── Notify-me capture ── */
-    .notify { max-width: 440px; margin: 0 auto 1rem; }
-    .notify__prompt {
-      font-size: 0.55rem;
-      letter-spacing: 0.12em;
-      color: var(--mint-light);
-      margin-bottom: 0.65rem;
+    .cta-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 0 #6c9c9c;
     }
-    .notify__row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
-    .notify__input {
-      flex: 1 1 200px;
-      min-width: 0;
-      padding: 0.8rem 0.85rem;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.95rem;
-      color: var(--ink);
-      background: var(--cream);
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 0 var(--mint);
-      outline: none;
-      transition: box-shadow 0.12s, background 0.15s;
-    }
-    .notify__input:focus { background: var(--white); box-shadow: 3px 3px 0 0 var(--pink); }
-    .notify__input::placeholder { color: rgba(5, 5, 5, 0.45); }
-    .notify__btn { flex: 0 0 auto; font-size: 0.7rem; padding: 0.8rem 1.1rem; }
-    .notify__btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: var(--pixel-shadow); }
-    .notify__msg {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.55rem;
-      line-height: 1.5;
-      letter-spacing: 0.04em;
-      min-height: 1.2em;
-      margin-top: 0.75rem;
-    }
-    .notify__msg.ok { color: var(--mint-light); }
-    .notify__msg.err { color: #ffd2dc; }
-    .notify.is-done .notify__row, .notify.is-done .notify__prompt { display: none; }
 
-    .standby__ig {
+    /* ── Info Chips ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 2rem 0;
+    }
+
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.55rem;
-      letter-spacing: 0.04em;
-      color: var(--mint-light);
-      text-decoration: none;
-      border-bottom: 2px solid var(--pink);
-      padding-bottom: 2px;
-    }
-    .standby__ig:hover { color: var(--cream); }
-    .standby__ig svg { width: 14px; height: 14px; }
-
-    /* ── Previous classes gallery ── */
-    .past {
-      margin-top: 3rem;
-    }
-    .past__heading {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.95rem;
-      text-align: center;
-      color: var(--cream);
-      text-shadow: 3px 3px 0 var(--pink);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.04em;
-    }
-    .past__sub {
-      text-align: center;
-      color: var(--white-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.75rem;
-    }
-    .past__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-    @media (max-width: 620px) {
-      .past__grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
-    }
-
-    .past-card {
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
       background: var(--bg-mid);
       border: 2px solid var(--mint);
-      box-shadow: 4px 4px 0 0 var(--ink);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .past-card__media {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: var(--ink);
-      overflow: hidden;
-    }
-    .past-card__media video,
-    .past-card__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(0.2) brightness(0.78);
-    }
-    .past-card__badge {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-7deg);
+      border-radius: 0;
       font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.5rem;
-      letter-spacing: 0.08em;
-      color: var(--stamp-red);
-      background: rgba(5, 5, 5, 0.55);
-      border: 2px solid var(--stamp-red);
-      padding: 0.3rem 0.45rem;
-      text-shadow: 1px 1px 0 rgba(5, 5, 5, 0.7);
-      pointer-events: none;
-    }
-    .past-card__body { padding: 0.85rem 0.8rem 1rem; }
-    .past-card__title {
-      font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 0.62rem;
-      line-height: 1.45;
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
       color: var(--mint-light);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.02em;
+      box-shadow: 3px 3px 0 0 var(--ink);
     }
-    .past-card__meta {
-      font-size: 0.8rem;
-      color: var(--white-muted);
-      line-height: 1.4;
-    }
-    .past-card__meta span { display: block; color: var(--cream); }
 
-    /* ── Fundraiser callout (reused) ── */
+    .chip--green {
+      border-color: var(--cream);
+      color: var(--cream);
+      box-shadow: 3px 3px 0 0 var(--ink);
+    }
+
+    .chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ── Description ── */
+    .description {
+      margin: 2.5rem 0;
+    }
+
+    .description p {
+      color: var(--white-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .description p:last-child { margin-bottom: 0; }
+
+    .highlight {
+      color: #f0a8e2;
+      font-weight: 700;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .description strong { color: #f0a8e2; }
+    .mystery-blank {
+      color: #f0a8e2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .highlight--pink { color: var(--pink-light); text-shadow: 2px 2px 0 var(--ink); }
+
+    /* ── Prize Card ── */
     .mystery-card {
       position: relative;
-      margin: 3rem 0 0;
+      margin: 2.5rem 0;
       padding: 1.75rem 1.5rem 1.5rem;
       background: #f0a8e2;
       color: var(--ink);
       border: var(--pixel-border);
+      border-radius: 0;
       box-shadow: 6px 6px 0 0 #c7fffa;
       overflow: hidden;
     }
+
     .mystery-card::before {
       content: '?';
       position: absolute;
-      top: -2.5rem; right: -1.25rem;
+      top: -2.5rem;
+      right: -1.25rem;
       font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 11rem; line-height: 1;
+      font-size: 11rem;
+      line-height: 1;
       color: rgba(5, 5, 5, 0.16);
       pointer-events: none;
     }
+
+    /* corner pixel decorations */
+    .mystery-card::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 8px;
+      height: 8px;
+      background: var(--pink);
+      box-shadow:
+        14px 0 0 var(--pink),
+        0 14px 0 var(--pink);
+    }
+
     .mystery-card__eyebrow {
       display: inline-block;
       font-family: 'Press Start 2P', system-ui, monospace;
@@ -398,16 +287,25 @@
       box-shadow: 3px 3px 0 0 var(--ink);
       margin-bottom: 1rem;
     }
+
     .mystery-card__title {
       font-family: 'Press Start 2P', system-ui, monospace;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       line-height: 1.2;
       margin-bottom: 0.85rem;
       color: var(--ink);
-      text-shadow: 3px 3px 0 var(--mint-light);
+      text-shadow: 3px 3px 0 var(--pink-light);
     }
-    .mystery-card__text { color: var(--ink); font-size: 0.95rem; margin-bottom: 1.25rem; font-weight: 500; }
+
+    .mystery-card__text {
+      color: var(--ink);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
     .mystery-card__text strong { color: var(--bg-mid); }
+
     .mystery-card__ig {
       display: inline-flex;
       align-items: center;
@@ -415,16 +313,568 @@
       padding: 0.7rem 1rem;
       font-family: 'Press Start 2P', system-ui, monospace;
       font-size: 0.7rem;
-      color: var(--cream);
+      color: var(--cream-light);
       text-decoration: none;
       background: var(--ink);
       border: 2px solid var(--ink);
+      border-radius: 0;
       transition: transform 0.08s linear, box-shadow 0.08s linear;
-      box-shadow: 4px 4px 0 0 var(--shadow-teal);
+      box-shadow: 4px 4px 0 0 var(--pink);
     }
-    .mystery-card__ig:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--shadow-teal); }
-    .mystery-card__ig:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--shadow-teal); }
-    .mystery-card__ig svg { width: 18px; height: 18px; }
+
+    .mystery-card__ig:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 0 var(--pink);
+    }
+
+    .mystery-card__ig:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 var(--pink);
+    }
+
+    .mystery-card__ig svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Signer toggle ── */
+    .signer-toggle {
+      border: 2px solid var(--mint);
+      border-radius: 0;
+      padding: 1rem 1rem 0.85rem;
+      margin: 0.25rem 0 1.25rem;
+      background: var(--bg-mid);
+      box-shadow: 3px 3px 0 0 var(--ink);
+    }
+
+    .signer-toggle__legend {
+      display: inline-block;
+      padding: 0.35rem 0.6rem;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 0 var(--ink);
+    }
+
+    .signer-toggle__legend .req { color: var(--pink); }
+
+    .signer-toggle.invalid {
+      border-color: var(--pink);
+      box-shadow: 3px 3px 0 0 var(--pink);
+    }
+
+    .signer-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0.5rem;
+      cursor: pointer;
+      border-top: 1px dashed rgba(192, 252, 240, 0.25);
+      margin-top: 0.6rem;
+    }
+    .signer-option:first-of-type { border-top: 0; margin-top: 0.75rem; }
+
+    .signer-option input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 2px 2px 0 0 var(--ink);
+      cursor: pointer;
+      position: relative;
+    }
+    .signer-option input[type="radio"]:checked { background: var(--pink); }
+    .signer-option input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--ink);
+    }
+
+    .signer-option strong {
+      display: block;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.62rem;
+      color: var(--mint-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+    .signer-option em {
+      font-style: normal;
+      font-size: 0.82rem;
+      color: var(--white-muted);
+    }
+
+    /* Signer details reveal */
+    .signer-details {
+      margin: -0.25rem 0 1rem;
+      padding: 1rem;
+      background: rgba(192, 252, 240, 0.08);
+      border: 2px dashed var(--pink);
+    }
+
+    /* "Same as Emergency Contact" pixel checkbox row */
+    .signer-same {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 1rem;
+      cursor: pointer;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+
+    .signer-same input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      background: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 0 var(--ink);
+      position: relative;
+    }
+
+    .signer-same input[type="checkbox"]:checked { background: var(--mint); }
+
+    .signer-same input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--ink);
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+
+    /* Auto-filled (disabled) inputs/select look slightly muted */
+    .field input:disabled,
+    .pixel-select:disabled {
+      background: var(--cream);
+      color: var(--bg-mid);
+      cursor: not-allowed;
+      box-shadow: 3px 3px 0 0 rgba(108, 156, 156, 0.5);
+    }
+
+    /* Pixel-styled select */
+    .pixel-select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 3px 3px 0 0 var(--mint);
+      appearance: none;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+                        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .pixel-select:focus { outline: none; box-shadow: 3px 3px 0 0 var(--pink); }
+
+    /* ── Friendly age note inside form ── */
+    .age-note {
+      margin: 0.5rem 0 1.75rem;
+      padding: 0.95rem 1rem;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 0 var(--mint);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .age-note strong {
+      display: block;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.65rem;
+      color: var(--bg-mid);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Signature pad ── */
+    .signature-block {
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .signature-block__label {
+      display: block;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.7rem;
+      color: var(--mint-light);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .signature-block__label::after {
+      content: ' *';
+      color: var(--pink);
+    }
+
+    .signature-block__hint {
+      font-size: 0.78rem;
+      color: #f0a8e2;
+      margin-bottom: 0.6rem;
+    }
+
+    .signature-pad-wrap {
+      position: relative;
+      background: var(--cream-light);
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 0 var(--mint);
+      transition: box-shadow 0.15s;
+    }
+
+    .signature-pad-wrap.invalid {
+      box-shadow: 4px 4px 0 0 var(--pink);
+    }
+
+    .signature-pad {
+      display: block;
+      width: 100%;
+      height: 160px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .signature-baseline {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 2rem;
+      border-top: 1px dashed rgba(5, 5, 5, 0.25);
+      pointer-events: none;
+    }
+
+    .signature-x {
+      position: absolute;
+      left: 1rem;
+      bottom: 2.05rem;
+      color: rgba(5, 5, 5, 0.45);
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      pointer-events: none;
+      transform: translateY(50%);
+    }
+
+    .signature-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .signature-clear {
+      background: var(--bg-mid);
+      border: 2px solid var(--mint);
+      color: var(--mint-light);
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 0 var(--ink);
+      transition: transform 0.08s linear, box-shadow 0.08s linear;
+    }
+
+    .signature-clear:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 0 var(--ink);
+    }
+
+    .signature-clear:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 0 var(--ink);
+    }
+
+    .signature-typed {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--cream);
+      opacity: 0.85;
+    }
+
+    /* ── Form Card ── */
+    .form-card {
+      position: relative;
+      background: var(--bg-card);
+      border: var(--pixel-border);
+      border-color: var(--mint);
+      border-radius: 0;
+      padding: 2.25rem 1.75rem;
+      box-shadow: var(--pixel-shadow-mint);
+      margin-top: 3rem;
+    }
+
+    .form-card__title {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--cream);
+      text-shadow: 3px 3px 0 var(--pink);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.62rem;
+      font-weight: 400;
+      color: var(--mint-light);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .field label::after {
+      content: '\00A0*';
+      color: var(--pink);
+      white-space: nowrap;
+    }
+
+    /* Section sub-heading inside the form */
+    .section-heading {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      margin: 1.5rem 0 0.4rem;
+      text-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .section-hint {
+      font-size: 0.8rem;
+      color: #f0a8e2;
+      margin: 0 0 0.85rem;
+      line-height: 1.4;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      outline: none;
+      transition: box-shadow 0.1s, background 0.15s;
+      box-shadow: 3px 3px 0 0 var(--mint);
+    }
+
+    .field input:focus {
+      background: #ffffff;
+      box-shadow: 3px 3px 0 0 var(--pink);
+    }
+
+    .field input.filled,
+    .field input:not(:placeholder-shown) {
+      background: var(--input-filled);
+    }
+
+    .field input.filled:focus,
+    .field input:not(:placeholder-shown):focus {
+      background: var(--input-filled);
+    }
+
+    .field input:-webkit-autofill,
+    .field input:-webkit-autofill:hover,
+    .field input:-webkit-autofill:focus {
+      background-color: var(--input-filled) !important;
+      color: var(--ink) !important;
+      -webkit-text-fill-color: var(--ink) !important;
+      -webkit-box-shadow:
+        0 0 0 1000px var(--input-filled) inset,
+        3px 3px 0 0 var(--mint) !important;
+      box-shadow:
+        0 0 0 1000px var(--input-filled) inset,
+        3px 3px 0 0 var(--mint) !important;
+      caret-color: var(--ink) !important;
+      transition: background-color 999999s ease-in-out 0s;
+    }
+
+    .field input::placeholder {
+      color: rgba(5, 5, 5, 0.4);
+    }
+
+    .field-error {
+      display: none;
+      color: var(--pink-light);
+      font-size: 0.78rem;
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .field input.invalid {
+      box-shadow: 3px 3px 0 0 var(--pink);
+    }
+
+    /* ── Waivers ── */
+    .waivers-heading {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.85rem;
+      color: var(--cream);
+      margin: 2.25rem 0 1.25rem;
+      text-align: center;
+      text-shadow: 2px 2px 0 var(--pink);
+      letter-spacing: 0.04em;
+    }
+
+    .waiver-card {
+      background: var(--bg-mid);
+      border: 2px solid var(--mint);
+      border-radius: 0;
+      padding: 1.1rem 1.1rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 0 var(--ink);
+    }
+
+    .waiver-card__title {
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--cream);
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.04em;
+    }
+
+    .waiver-card__text {
+      font-size: 0.83rem;
+      color: var(--white-muted);
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+    }
+
+    .waiver-card label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.65rem;
+      color: var(--mint-light);
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .waiver-card input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 0 var(--ink);
+      position: relative;
+    }
+
+    .waiver-card input[type="checkbox"]:checked {
+      background: var(--mint);
+    }
+
+    .waiver-card input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--ink);
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+
+    /* ── Submit Button (PIXEL "START") ── */
+    .submit-btn {
+      display: block;
+      width: 100%;
+      margin-top: 2rem;
+      padding: 1.05rem 1rem;
+      font-family: 'Press Start 2P', system-ui, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      background: var(--mint);
+      border: var(--pixel-border);
+      border-radius: 0;
+      cursor: pointer;
+      transition: transform 0.08s linear, box-shadow 0.08s linear, opacity 0.2s, background 0.2s;
+      box-shadow: var(--pixel-shadow-pink);
+      text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--cream);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 0 #6c9c9c;
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 0 #6c9c9c;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      background: var(--bg-mid);
+      color: rgba(255, 255, 255, 0.55);
+      text-shadow: none;
+      box-shadow: 4px 4px 0 0 var(--ink);
+    }
+
+    .submit-error {
+      text-align: center;
+      color: var(--pink-light);
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      display: none;
+      font-weight: 600;
+    }
 
     /* ── Footer ── */
     .footer {
@@ -437,15 +887,15 @@
       opacity: 0.7;
     }
 
+    /* ── Mobile tweaks ── */
     @media (max-width: 600px) {
       .container { padding: 1.25rem 1rem 3rem; }
-      .standby { padding: 2rem 1rem 1.75rem; }
+      .form-card { padding: 1.75rem 1.1rem; }
       .mystery-card__title { font-size: 1.1rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .standby__stamp, .loadbar__fill, .loadbar__label::after, .star { animation: none !important; }
-      .fade-up { transition: none; }
+      .form-card__title { font-size: 0.9rem; }
+      .submit-btn { font-size: 0.75rem; padding: 0.95rem 0.75rem; }
+      .chip { font-size: 0.55rem; padding: 0.45rem 0.7rem; }
+      .waivers-heading { font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -455,94 +905,197 @@
 
 <div class="container">
 
-  <!-- Wordmark -->
-  <header class="wordmark fade-up">
-    <span class="wordmark__name">HOODIEZ</span>
-    <span class="wordmark__sub">K-POP DANCE CLASSES</span>
+  <!-- Hero: the image IS the flyer -->
+  <header class="hero fade-up">
+    <img class="hero__flyer" src="hero.jpg" alt="K-pop dance class flyer for Drip - ATEEZ">
+    <div class="hero__cta-row">
+      <a href="#register" class="cta-btn">Register Now &darr;</a>
+    </div>
   </header>
 
-  <!-- Standby hero -->
-  <section class="standby fade-up">
-    <div class="standby__stamp">NO CLASS IN SESSION</div>
-    <h1 class="standby__title" aria-label="Check back soon for the next class">Check Back Soon<br>For The Next Class</h1>
-    <p class="standby__text">We're cooking up the next routine right now. <strong>Drop back here soon</strong> to grab your spot &mdash; or follow along so you hear about it first.</p>
+  <!-- Info Chips -->
+  <div class="chips fade-up">
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Fri, Dec 4, 2026
+    </span>
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      7 PM - 8 PM
+    </span>
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Wyoming, MI
+    </span>
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Ages 13+
+    </span>
+    <span class="chip chip--green">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      15
+    </span>
+  </div>
 
-    <div class="loadbar" aria-hidden="true">
-      <div class="loadbar__label pixel">NEXT CLASS LOADING</div>
-      <div class="loadbar__track"><div class="loadbar__fill"></div></div>
-    </div>
-
-    <!-- Notify-me capture (posts to /api/notify -> Google Sheet "Notify" tab) -->
-    <form class="notify" id="notifyForm" novalidate>
-      <div style="position:absolute;left:-9999px" aria-hidden="true">
-        <input type="text" name="_hp" id="notifyHp" tabindex="-1" autocomplete="off">
-      </div>
-      <p class="notify__prompt pixel">Get pinged when it drops</p>
-      <div class="notify__row">
-        <label class="visually-hidden" for="notifyEmail">Email address</label>
-        <input class="notify__input" type="email" id="notifyEmail" name="email" placeholder="you@email.com" required autocomplete="email" inputmode="email">
-        <button class="cta-btn notify__btn" type="submit" id="notifyBtn">Notify Me</button>
-      </div>
-      <p class="notify__msg" id="notifyMsg" role="status" aria-live="polite"></p>
-    </form>
-
-    <a class="standby__ig" href="https://www.instagram.com/hoodiez.workshop/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-      or follow @hoodiez.workshop
-    </a>
+  <!-- Description -->
+  <section class="description fade-up">
+    <p>Join our <span class="highlight">K-Pop Dance Class</span> and learn the choreography to <span class="mystery-blank">Drip</span> by <span class="highlight">ATEEZ</span>.</p>
+    <p>This high-energy beginner/intermediate class (all levels welcome) is taught by <span class="highlight">Isabella Icelene</span> of <span class="highlight">Hoodiez</span>, bringing her style, experience, and passion straight to the studio.</p>
+    <p><strong>Come ready to move, learn, and shine.</strong></p>
   </section>
 
-  <!-- South Korea Fundraiser Callout -->
-  <aside class="mystery-card fade-up" aria-label="Hoodiez South Korea fundraiser">
-    <span class="mystery-card__eyebrow">Fundraiser</span>
-    <h2 class="mystery-card__title">Dancing Our Way to South Korea</h2>
-    <p class="mystery-card__text"><strong>Every class</strong> helps send Hoodiez to <strong>South Korea</strong>, the home of K-pop. Catch the next one and dance the group one step closer.</p>
-    <a class="mystery-card__ig" href="https://www.instagram.com/hoodiezofficial_/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-      Follow the Journey
-    </a>
-  </aside>
+  <!-- Registration Form -->
+  <section class="form-card fade-up" id="register">
+    <h2 class="form-card__title">Register</h2>
 
-  <!-- Previous classes gallery -->
-  <section class="past fade-up">
-    <h2 class="past__heading">Recent Classes</h2>
-    <p class="past__sub">A look back at routines we've already danced.</p>
-    <div class="past__grid">
+    <p class="age-note">
+      <strong>Ages 13 &amp; up, and yes, that includes the grown-ups.</strong>
+      You don't need to be a teenager to love K-pop. If the choreography excites you and you're at least 13, you belong on the floor with us.
+    </p>
 
-      <article class="past-card">
-        <div class="past-card__media">
-          <video src="/past/illit.mp4" poster="/past/illit.jpg" autoplay muted playsinline preload="none" aria-label="It's Me by ILLIT class flyer"></video>
-          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
-        </div>
-        <div class="past-card__body">
-          <p class="past-card__title">It's Me &mdash; ILLIT</p>
-          <p class="past-card__meta"><span>May 28, 2026</span>w/ Isabella Icelene &middot; Moveir Dance Studio</p>
-        </div>
-      </article>
+    <form id="regForm" novalidate>
 
-      <article class="past-card">
-        <div class="past-card__media">
-          <img src="/past/stickwithyou.jpg" alt="Stick With You by TXT class flyer" loading="lazy">
-          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
-        </div>
-        <div class="past-card__body">
-          <p class="past-card__title">"Stick With You" &mdash; TXT</p>
-          <p class="past-card__meta"><span>May 14, 2026</span>w/ Isabella &middot; Moveir Dance Studio</p>
-        </div>
-      </article>
+      <!-- Honeypot: hidden from real users, bots fill it -->
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="text" name="_hp" id="hpField" tabindex="-1" autocomplete="off">
+      </div>
 
-      <article class="past-card">
-        <div class="past-card__media">
-          <video src="/past/nessa.mp4" poster="/past/nessa.jpg" autoplay muted playsinline preload="none" aria-label="Golden from KPop Demon Hunters class flyer"></video>
-          <span class="past-card__badge" aria-hidden="true">WRAPPED</span>
+      <!-- Dancer Name -->
+      <div class="form-row">
+        <div class="field">
+          <label for="dancerFirst">Dancer's First Name</label>
+          <input type="text" id="dancerFirst" name="dancerFirstName" required aria-required="true" placeholder="First name">
         </div>
-        <div class="past-card__body">
-          <p class="past-card__title">"Golden" &mdash; KPDH</p>
-          <p class="past-card__meta"><span>April 18, 2026</span>w/ Nessa Maria &amp; Isabella &middot; Expressions, GR</p>
+        <div class="field">
+          <label for="dancerLast">Dancer's Last Name</label>
+          <input type="text" id="dancerLast" name="dancerLastName" required aria-required="true" placeholder="Last name">
         </div>
-      </article>
+      </div>
 
-    </div>
+      <!-- Your Contact Info -->
+      <h3 class="section-heading">Your Contact</h3>
+      <p class="section-hint">Where we'll send your registration confirmation and event reminders.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required aria-required="true" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required aria-required="true" placeholder="(555) 123-4567">
+        </div>
+      </div>
+
+      <!-- Emergency Contact -->
+      <h3 class="section-heading">Emergency Contact</h3>
+      <p class="section-hint">A separate person we can reach in case of an injury during class.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="emergFirst">First Name</label>
+          <input type="text" id="emergFirst" name="emergencyFirstName" required aria-required="true" placeholder="First name">
+        </div>
+        <div class="field">
+          <label for="emergLast">Last Name</label>
+          <input type="text" id="emergLast" name="emergencyLastName" required aria-required="true" placeholder="Last name">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="emergRel">Relationship</label>
+          <input type="text" id="emergRel" name="emergencyRelationship" required aria-required="true" placeholder="e.g. Parent, Guardian">
+        </div>
+        <div class="field">
+          <label for="emergPhone">Phone Number</label>
+          <input type="tel" id="emergPhone" name="emergencyPhone" required aria-required="true" placeholder="(555) 123-4567">
+        </div>
+      </div>
+
+      <!-- Waivers -->
+      <h3 class="waivers-heading">Waivers &amp; Agreements</h3>
+
+      <div class="waiver-card">
+        <p class="waiver-card__title">1. Release of Liability</p>
+        <p class="waiver-card__text">It is required for every participant to sign a liability release waiver prior to participating in a Hoodiez dance class at Moveir Dance Studio (MDS). By completing this form, you agree to and understand the following: I understand that my electronic signature is the legal equivalent of my manual/handwritten signature and I consent to be legally bound by this agreement. I agree to release, forever discharge and hold harmless Hoodiez and MDS from any and all claims, demands, or causes of action which are in any way connected with my, my child(ren) / heir(s) / ward(s) participation at MDS. I understand that this is a perpetual release and will apply every time I, my child(ren) / heir(s) / ward(s) visit Moveir Dance Studio for a dance class with Hoodiez. I assume all risk of injury. I agree to properly care for the facility &amp; equipment, participate within my own limitations, and abide by all rules/guidelines specific to each event. In addition, I will not participate while under the influence of drugs or alcohol.</p>
+        <label><input type="checkbox" id="waiver1"> I Agree</label>
+      </div>
+
+      <div class="waiver-card">
+        <p class="waiver-card__title">2. Medical Emergencies</p>
+        <p class="waiver-card__text">In the event of an injury or illness, I authorize Hoodiez &amp; Moveir Dance Studio to seek medical treatment if I am not present to do so. I understand that all reasonable efforts will be made to contact the participant or their emergency contact. I understand that I will be responsible for any medical expenses incurred.</p>
+        <label><input type="checkbox" id="waiver2"> I Agree</label>
+      </div>
+
+      <div class="waiver-card">
+        <p class="waiver-card__title">3. Photo / Video Waiver</p>
+        <p class="waiver-card__text">I grant permission to Hoodiez &amp; Moveir Dance Studio to take and use photographs and videos of the class for promotional and educational purposes. This may include, but is not limited to, use on social media and other marketing materials. I understand that these images may be used without compensation to me.</p>
+        <label><input type="checkbox" id="waiver3"> I Agree</label>
+      </div>
+
+      <!-- Signer Identity Toggle -->
+      <fieldset class="signer-toggle" id="signerToggle">
+        <legend class="signer-toggle__legend">Who's signing this waiver? <span class="req">*</span></legend>
+        <label class="signer-option">
+          <input type="radio" name="signerRole" value="self" required>
+          <span>
+            <strong>I'm the dancer.</strong>
+            <em>I'm 18 or older and signing for myself.</em>
+          </span>
+        </label>
+        <label class="signer-option">
+          <input type="radio" name="signerRole" value="guardian" required>
+          <span>
+            <strong>I'm a parent or legal guardian.</strong>
+            <em>I'm signing on behalf of one or more dancers under my legal authority.</em>
+          </span>
+        </label>
+      </fieldset>
+
+      <!-- Signer Details (hidden when self) -->
+      <div class="signer-details" id="signerDetails" hidden>
+        <label class="signer-same" for="signerSameAsEmergency">
+          <input type="checkbox" id="signerSameAsEmergency">
+          <span>Same as my emergency contact</span>
+        </label>
+        <div class="form-row">
+          <div class="field">
+            <label for="signerFirst">Signer's First Name</label>
+            <input type="text" id="signerFirst" name="signerFirstName" placeholder="First name" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="signerLast">Signer's Last Name</label>
+            <input type="text" id="signerLast" name="signerLastName" placeholder="Last name" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label for="signerRel">Relationship to Dancer</label>
+          <select id="signerRel" name="signerRelationship" class="pixel-select">
+            <option value="">Select…</option>
+            <option value="Parent">Parent</option>
+            <option value="Legal Guardian">Legal Guardian</option>
+            <option value="Other">Other (family member with authority)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="signature-block">
+        <label class="signature-block__label" for="sigPad">Signature of Parent/Guardian or Adult Dancer (at least 18 yrs old)</label>
+        <p class="signature-block__hint" id="sigHint">By signing, you confirm you are at least 18 years old and have legal authority to enter this agreement.</p>
+        <div class="signature-pad-wrap" id="sigWrap">
+          <canvas class="signature-pad" id="sigPad" aria-label="Signature pad"></canvas>
+          <span class="signature-baseline" aria-hidden="true"></span>
+          <span class="signature-x" aria-hidden="true">x</span>
+        </div>
+        <div class="signature-actions">
+          <span class="signature-typed" id="sigTyped"></span>
+          <button type="button" class="signature-clear" id="sigClear">Clear</button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn" disabled>Register &amp; Pay &mdash; $15</button>
+      <p class="submit-error" id="submitError"></p>
+    </form>
   </section>
 
   <footer class="footer">
@@ -577,62 +1130,339 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // ── Notify-me form ──
-  (function () {
-    const form = document.getElementById('notifyForm');
-    if (!form) return;
-    const input = document.getElementById('notifyEmail');
-    const btn = document.getElementById('notifyBtn');
-    const msg = document.getElementById('notifyMsg');
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // ── Form logic ──
+  const form = document.getElementById('regForm');
+  const btn = document.getElementById('submitBtn');
+  const errEl = document.getElementById('submitError');
+  const checks = [document.getElementById('waiver1'), document.getElementById('waiver2'), document.getElementById('waiver3')];
 
-    function setMsg(text, kind) {
-      msg.textContent = text;
-      msg.className = 'notify__msg' + (kind ? ' ' + kind : '');
+  // ── Signer role toggle ──
+  const signerDetails = document.getElementById('signerDetails');
+  const signerFirst = document.getElementById('signerFirst');
+  const signerLast = document.getElementById('signerLast');
+  const signerRel = document.getElementById('signerRel');
+  const sigHint = document.getElementById('sigHint');
+  const roleRadios = form.querySelectorAll('input[name="signerRole"]');
+
+  const signerToggle = document.getElementById('signerToggle');
+
+  function getSignerRole() {
+    const r = form.querySelector('input[name="signerRole"]:checked');
+    return r ? r.value : null;
+  }
+
+  function applySignerRole() {
+    const role = getSignerRole();
+    const isGuardian = role === 'guardian';
+    signerDetails.hidden = !isGuardian;
+    if (role) signerToggle.classList.remove('invalid');
+    [signerFirst, signerLast].forEach(el => {
+      if (isGuardian) {
+        el.setAttribute('required', '');
+        el.setAttribute('aria-required', 'true');
+      } else {
+        el.removeAttribute('required');
+        el.removeAttribute('aria-required');
+        el.classList.remove('invalid');
+        const err = el.parentElement.querySelector('.field-error');
+        if (err) err.classList.remove('show');
+      }
+    });
+    if (isGuardian) {
+      signerRel.setAttribute('required', '');
+    } else {
+      signerRel.removeAttribute('required');
+    }
+    sigHint.textContent = isGuardian
+      ? "By signing, you confirm you are at least 18 years old and are the parent or legal guardian with authority to bind every dancer covered by this registration to these waivers."
+      : 'By signing, you confirm you are the dancer (or signing for yourself), are at least 18 years old, and have legal authority to enter this agreement.';
+    refreshRequired();
+    updateTypedSignature();
+    validate();
+  }
+
+  // Recompute the required-input list whenever role changes
+  let inputs = [];
+  function refreshRequired() {
+    inputs = Array.from(form.querySelectorAll('input[required]'));
+  }
+  refreshRequired();
+
+  // ── Signature pad ──
+  const sigCanvas = document.getElementById('sigPad');
+  const sigWrap = document.getElementById('sigWrap');
+  const sigClearBtn = document.getElementById('sigClear');
+  const sigTyped = document.getElementById('sigTyped');
+  const ctx = sigCanvas.getContext('2d');
+  let sigHasInk = false;
+  let drawing = false;
+  let lastX = 0, lastY = 0;
+
+  function sizeCanvas() {
+    const rect = sigCanvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    sigCanvas.width = rect.width * dpr;
+    sigCanvas.height = rect.height * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#050505';
+    ctx.lineWidth = 2.2;
+  }
+  sizeCanvas();
+  window.addEventListener('resize', () => {
+    const data = sigHasInk ? sigCanvas.toDataURL() : null;
+    sizeCanvas();
+    if (data) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, sigCanvas.width / (window.devicePixelRatio || 1), sigCanvas.height / (window.devicePixelRatio || 1));
+      img.src = data;
+    }
+  });
+
+  function pointerPos(e) {
+    const rect = sigCanvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+  function startDraw(e) {
+    e.preventDefault();
+    drawing = true;
+    const { x, y } = pointerPos(e);
+    lastX = x; lastY = y;
+  }
+  function moveDraw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const { x, y } = pointerPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    lastX = x; lastY = y;
+    if (!sigHasInk) {
+      sigHasInk = true;
+      sigWrap.classList.remove('invalid');
+      validate();
+    }
+  }
+  function endDraw() { drawing = false; }
+
+  sigCanvas.addEventListener('mousedown', startDraw);
+  sigCanvas.addEventListener('mousemove', moveDraw);
+  window.addEventListener('mouseup', endDraw);
+  sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+  sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+  sigCanvas.addEventListener('touchend', endDraw);
+
+  sigClearBtn.addEventListener('click', () => {
+    ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    sigHasInk = false;
+    validate();
+  });
+
+  // Mirror typed signer name below the canvas so the user sees the legal record
+  function getSignerNames() {
+    const role = getSignerRole();
+    if (role === 'guardian') {
+      return { first: signerFirst.value.trim(), last: signerLast.value.trim() };
+    }
+    if (role === 'self') {
+      return { first: form.dancerFirstName.value.trim(), last: form.dancerLastName.value.trim() };
+    }
+    return { first: '', last: '' };
+  }
+  function updateTypedSignature() {
+    const { first, last } = getSignerNames();
+    sigTyped.textContent = (first || last) ? `Signed: ${first} ${last}`.trim() : '';
+  }
+  form.dancerFirstName.addEventListener('input', updateTypedSignature);
+  form.dancerLastName.addEventListener('input', updateTypedSignature);
+  signerFirst.addEventListener('input', updateTypedSignature);
+  signerLast.addEventListener('input', updateTypedSignature);
+  roleRadios.forEach(r => r.addEventListener('change', applySignerRole));
+
+  function validate() {
+    const role = getSignerRole();
+    const allFilled = inputs.every(i => i.value.trim() !== '');
+    const relOk = role !== 'guardian' || signerRel.value.trim() !== '';
+    const allChecked = checks.every(c => c.checked);
+    btn.disabled = !(role && allFilled && relOk && allChecked && sigHasInk);
+  }
+  signerRel.addEventListener('change', validate);
+
+  // ── "Same as Emergency Contact" auto-fill ──
+  const signerSameCb = document.getElementById('signerSameAsEmergency');
+
+  function relationshipToDropdownValue(text) {
+    const t = text.trim().toLowerCase();
+    if (!t) return '';
+    if (t.includes('legal guardian') || t === 'guardian') return 'Legal Guardian';
+    if (t.includes('parent') || ['mom','mum','mother','dad','father','step-mom','step-dad','stepparent','step-parent'].includes(t)) return 'Parent';
+    return 'Other';
+  }
+
+  function applySameAsEmergency() {
+    const same = signerSameCb.checked;
+    if (same) {
+      signerFirst.value = form.emergencyFirstName.value.trim();
+      signerLast.value = form.emergencyLastName.value.trim();
+      signerRel.value = relationshipToDropdownValue(form.emergencyRelationship.value);
+      [signerFirst, signerLast, signerRel].forEach(el => {
+        el.disabled = true;
+        el.classList.remove('invalid');
+        const err = el.parentElement.querySelector('.field-error');
+        if (err) err.classList.remove('show');
+      });
+    } else {
+      [signerFirst, signerLast, signerRel].forEach(el => { el.disabled = false; });
+    }
+    updateTypedSignature();
+    validate();
+  }
+
+  signerSameCb.addEventListener('change', applySameAsEmergency);
+
+  // Live-sync if the user edits emergency contact fields while the checkbox is on
+  ['emergencyFirstName','emergencyLastName','emergencyRelationship'].forEach(name => {
+    form[name].addEventListener('input', () => { if (signerSameCb.checked) applySameAsEmergency(); });
+  });
+
+  const textInputs = Array.from(form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]'));
+
+  function syncFilledState(input) {
+    const filled = input.value.trim() !== '';
+    input.classList.toggle('filled', filled);
+    input.style.backgroundColor = filled ? 'var(--input-filled)' : '';
+  }
+
+  function syncAllFilledStates() {
+    textInputs.forEach(syncFilledState);
+  }
+
+  // Attach validation listeners to every text-like input; required state is dynamic
+  textInputs.forEach(i => {
+    syncFilledState(i);
+    i.addEventListener('input', function() {
+      syncFilledState(this);
+      if (this.value.trim() !== '') {
+        this.classList.remove('invalid');
+        this.setAttribute('aria-invalid', 'false');
+        const err = this.parentElement.querySelector('.field-error');
+        if (err) err.classList.remove('show');
+      }
+      validate();
+    });
+    i.addEventListener('change', function() {
+      syncFilledState(this);
+      validate();
+    });
+    i.addEventListener('blur', function() {
+      syncFilledState(this);
+      if (!this.hasAttribute('required')) return;
+      if (this.dataset.touched) return;
+      this.dataset.touched = 'true';
+      if (this.value.trim() === '') {
+        this.classList.add('invalid');
+        this.setAttribute('aria-invalid', 'true');
+        let err = this.parentElement.querySelector('.field-error');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'field-error';
+          err.setAttribute('role', 'alert');
+          this.parentElement.appendChild(err);
+        }
+        err.textContent = 'Required';
+        err.classList.add('show');
+      }
+    });
+  });
+  window.addEventListener('load', () => {
+    syncAllFilledStates();
+    setTimeout(syncAllFilledStates, 250);
+    setTimeout(syncAllFilledStates, 1000);
+    let syncCount = 0;
+    const syncTimer = window.setInterval(() => {
+      syncAllFilledStates();
+      syncCount += 1;
+      if (syncCount >= 40) window.clearInterval(syncTimer);
+    }, 250);
+  });
+  checks.forEach(c => c.addEventListener('change', validate));
+
+  // Initialize role-dependent state
+  applySignerRole();
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    errEl.style.display = 'none';
+
+    const role = getSignerRole();
+    if (!role) {
+      signerToggle.classList.add('invalid');
+      signerToggle.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      errEl.textContent = 'Please tell us who is signing this waiver.';
+      errEl.style.display = 'block';
+      return;
     }
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const email = input.value.trim();
-      if (!EMAIL_RE.test(email)) {
-        setMsg('Please enter a valid email.', 'err');
-        input.focus();
-        return;
-      }
-      btn.disabled = true;
-      const original = btn.textContent;
-      btn.textContent = 'Sending…';
-      setMsg('', '');
-      try {
-        const res = await fetch('/api/notify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, _hp: document.getElementById('notifyHp').value }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'failed');
-        form.classList.add('is-done');
-        setMsg("You're on the list! We'll ping you when the next class drops.", 'ok');
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = original;
-        setMsg(err.message && err.message !== 'failed' ? err.message : 'Could not add you right now. Please try again.', 'err');
-      }
-    });
-  })();
+    if (!sigHasInk) {
+      sigWrap.classList.add('invalid');
+      errEl.textContent = 'Please sign in the signature box.';
+      errEl.style.display = 'block';
+      return;
+    }
 
-  // ── Lazy-load gallery videos (preload="none" + play once visible) ──
-  const vids = document.querySelectorAll('.past-card__media video');
-  const vidObserver = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const v = e.target;
-        v.play().catch(() => {}); // autoplay may be blocked; poster/first frame still shows
-        obs.unobserve(v);
+    btn.disabled = true;
+    btn.textContent = 'Processing\u2026';
+
+    const dancerFirst = form.dancerFirstName.value.trim();
+    const dancerLast = form.dancerLastName.value.trim();
+    const data = {
+      _hp: document.getElementById('hpField').value,
+      dancerFirstName: dancerFirst,
+      dancerLastName: dancerLast,
+      signerRole: role,
+      signerFirstName: role === 'guardian' ? signerFirst.value.trim() : dancerFirst,
+      signerLastName: role === 'guardian' ? signerLast.value.trim() : dancerLast,
+      signerRelationship: role === 'guardian' ? signerRel.value.trim() : 'Self',
+      emergencyFirstName: form.emergencyFirstName.value.trim(),
+      emergencyLastName: form.emergencyLastName.value.trim(),
+      emergencyRelationship: form.emergencyRelationship.value.trim(),
+      emergencyPhone: form.emergencyPhone.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      liabilityAgreed: checks[0].checked,
+      medicalAgreed: checks[1].checked,
+      photoAgreed: checks[2].checked,
+      signature: sigCanvas.toDataURL('image/png'),
+      agreedAt: new Date().toISOString()
+    };
+
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      let json = {};
+      try {
+        json = await res.json();
+      } catch (_) {
+        json = {};
       }
-    });
-  }, { threshold: 0.25 });
-  vids.forEach(v => vidObserver.observe(v));
+      if (!res.ok || !json.url) {
+        throw new Error('PAYMENT_UNAVAILABLE');
+      }
+      window.location.href = json.url;
+    } catch (err) {
+      errEl.textContent = 'We could not start checkout right now. Please try again in a moment or contact Hoodiez if this keeps happening.';
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Register & Pay - $15';
+    }
+  });
 </script>
 
 </body>
