@@ -97,6 +97,8 @@ export default Cloudflare.Worker(
     const domain = yield* Config.option(Config.String("SITE_DOMAIN"));
     return {
       main: import.meta.url,
+      // This setup also runs when the Worker starts, so it needs the list too.
+      env: { ADMIN_EMAILS: emails.join(",") },
       // The admin serves the same files as the site, for previews and thumbnails.
       assets: { directory: "./public", runWorkerFirst: true },
       access: {
