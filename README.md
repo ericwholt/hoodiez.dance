@@ -29,9 +29,10 @@ bun run deploy       # prod stage on hoodiez.dance
 ```
 
 Pushes to `main` deploy `prod` through `.github/workflows/deploy.yml`. It needs
-the repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STRIPE_API_KEY`
-the three Google values and `ADMIN_EMAILS`. The Cloudflare token needs write access to Workers
-Scripts, Workers Routes, Secrets Store, DNS and Dynamic Redirects.
+the repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STRIPE_API_KEY`,
+the three Google values and `ADMIN_EMAILS`. The Cloudflare token needs write
+access to Workers Scripts, Workers Routes, Workers KV, Secrets Store, DNS,
+Dynamic Redirects, and Access apps and policies.
 
 ## Admin site
 
