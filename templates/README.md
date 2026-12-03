@@ -1,7 +1,7 @@
 # Page templates
 
 `public/index.html` is whatever should be live at the site root right now. These
-files are the swappable sources for each state. They are **not** served by Vercel
+files are the swappable sources for each state. They are **not** served by the site
 (only `public/` is), so editing them never changes the live site until you copy
 one over `public/index.html`.
 
@@ -20,7 +20,7 @@ From the repo root:
 cp templates/class-registration.html public/index.html
 #   then edit public/index.html: title/meta, hero (public/hero.mp4 + hero.jpg),
 #   info chips (date/time/location/price), description, and the $ amount in
-#   both the submit button and api/checkout.js.
+#   both the submit button and the CLASS block in src/worker.ts.
 
 # Back to the default "no class" page:
 cp templates/standby.html public/index.html

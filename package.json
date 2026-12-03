@@ -2,8 +2,22 @@
   "name": "hoodiez-dance",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "alchemy deploy",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "googleapis": "^140.0.0",
-    "stripe": "^22.0.0"
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@alchemy.run/stripe": "2.0.0-beta.87",
+    "@distilled.cloud/stripe": "1.0.0-rc.20",
+    "@effect/platform-bun": "4.2.0",
+    "@effect/platform-node": "4.2.0",
+    "alchemy": "2.0.0-beta.87",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
   }
 }
