@@ -11,19 +11,29 @@ creates the Stripe webhook and a restricted Stripe key for the Worker.
 
 ## Deploy
 
+Cloudflare and Stripe logins live in your Alchemy profile (`~/.alchemy`), which
+every repo on this machine shares. Set it up once:
+
 ```bash
 bun install
-cp .env.example .env   # fill it in
-bun run deploy         # alchemy deploy
+bun node_modules/alchemy/bin/alchemy.js profile edit --add Cloudflare --add Stripe
 ```
 
-Pushes to `main` deploy `prod` through `.github/workflows/deploy.yml`. Add the
-same values as repo secrets, and `SITE_DOMAIN` as a repo variable.
+Then put the Google values in `.env` (see `.env.example`) and deploy:
 
-The Cloudflare API token needs Workers Scripts edit, Workers custom domains or
-routes edit, DNS edit and **Secrets Store write**. Alchemy keeps its deploy state
-in a small Worker on your account, and that Worker uses Secrets Store. The first
-local deploy creates it. CI fails if it does not exist yet.
+```bash
+bun run deploy:dev   # test stage on a workers.dev URL; use a Stripe test key
+bun run deploy       # prod stage
+```
+
+Pushes to `main` deploy `prod` through `.github/workflows/deploy.yml`. It needs
+the repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STRIPE_API_KEY`
+and the three Google values, plus a `SITE_DOMAIN` repo variable. The Cloudflare
+token needs write access to Workers Scripts, Workers Routes, Secrets Store, DNS
+and Dynamic Redirects.
+
+Alchemy keeps its deploy state in a small `alchemy-state-store` Worker on the
+Cloudflare account. That Worker uses Secrets Store, which works on the free plan.
 
 ## Moving from Vercel (one time)
 

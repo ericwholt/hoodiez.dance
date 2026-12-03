@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "alchemy deploy",
+    "deploy": "alchemy deploy --stage prod",
+    "deploy:dev": "alchemy deploy --stage dev",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
