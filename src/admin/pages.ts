@@ -33,10 +33,10 @@ const layout = (title: string, who: string, body: string) => `<!doctype html>
   .bar .px { color:var(--mint); font-size:12px; text-decoration:none; }
   .who { color:var(--mintl); font-size:13px; opacity:.8; }
   .btn { display:inline-block; border:3px solid var(--ink); background:var(--mint); color:var(--ink); font:10px/1 'Press Start 2P',monospace;
-         padding:11px 12px; box-shadow:3px 3px 0 var(--teal); cursor:pointer; text-decoration:none; white-space:nowrap; }
-  .btn:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--teal); }
-  .btn.ghost { background:transparent; color:var(--mint); border-color:var(--mint); box-shadow:3px 3px 0 var(--ink); }
-  .live .btn.ghost { color:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 var(--teal); }
+         padding:11px 12px; box-shadow:4px 6px 0 -1px var(--teal); cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .btn:active { transform:translate(2px,3px); box-shadow:2px 3px 0 -1px var(--teal); }
+  .btn.ghost { background:transparent; color:var(--mint); border-color:var(--mint); box-shadow:4px 6px 0 -1px var(--ink); }
+  .live .btn.ghost { color:var(--ink); border-color:var(--ink); box-shadow:4px 6px 0 -1px var(--teal); }
   .btn.orange { background:var(--orange); color:var(--ink); }
   .btn.cream { background:var(--cream); }
   .card { background:var(--mid); border-radius:8px; padding:16px; margin-bottom:16px; }
