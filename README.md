@@ -30,8 +30,20 @@ bun run deploy       # prod stage on hoodiez.dance
 
 Pushes to `main` deploy `prod` through `.github/workflows/deploy.yml`. It needs
 the repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STRIPE_API_KEY`
-and the three Google values. The Cloudflare token needs write access to Workers
+the three Google values and `ADMIN_EMAILS`. The Cloudflare token needs write access to Workers
 Scripts, Workers Routes, Secrets Store, DNS and Dynamic Redirects.
+
+## Admin site
+
+`src/admin/worker.ts` is a second Worker for posting, editing and ending
+classes. Cloudflare Access guards the whole Worker, so only the addresses in
+`ADMIN_EMAILS` (in `.env`, and as a CI secret) can sign in. Its URL is printed
+after each deploy, and it becomes `admin.hoodiez.dance` once the domain is on
+Cloudflare. Sign-in uses the Zero Trust One-time PIN login method, which must
+be turned on in the Zero Trust dashboard.
+
+Saved classes show on the site within about a minute. Uploaded flyers are
+stored in the same KV namespace (25 MB each) and served from `/media/`.
 
 Alchemy keeps its deploy state in a small `alchemy-state-store` Worker on the
 Cloudflare account. That Worker uses Secrets Store, which works on the free plan.

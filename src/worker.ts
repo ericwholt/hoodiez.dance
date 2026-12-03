@@ -25,6 +25,7 @@ import {
 import { Content } from "./content.ts";
 import { GetCheckoutSession, GetCheckoutSessionHttp } from "./get-checkout-session.ts";
 import { addToNotifyList, appendRegistration, markPaid, type Registration } from "./registrations.ts";
+import { serveMedia } from "./media.ts";
 import { renderPage } from "./render.ts";
 import type { SheetsCredentials } from "./sheets.ts";
 
@@ -225,6 +226,12 @@ export default Cloudflare.Worker(
         const { pathname } = yield* requestUrl;
         if (pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return yield* homePage;
         if (pathname.startsWith("/_pages/")) return yield* notFoundPage;
+        if (request.method === "GET" && pathname.startsWith("/media/")) {
+          const media = yield* serveMedia(content, pathname.slice("/media/".length), request.headers["range"] ?? null).pipe(
+            Effect.orDie,
+          );
+          return HttpServerResponse.fromWeb(media);
+        }
         const route = `${request.method} ${pathname}`;
         if (route === "POST /api/checkout") return yield* checkout;
         if (route === "POST /api/notify") return yield* notify;

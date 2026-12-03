@@ -3,6 +3,7 @@ import * as Stripe from "@alchemy.run/stripe";
 import * as Alchemy from "alchemy";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import Admin from "./src/admin/worker.ts";
 import Site from "./src/worker.ts";
 
 export default Alchemy.Stack(
@@ -13,6 +14,7 @@ export default Alchemy.Stack(
   },
   Effect.gen(function* () {
     const site = yield* Site;
-    return { url: site.url };
+    const admin = yield* Admin;
+    return { url: site.url, admin: admin.url };
   }),
 );

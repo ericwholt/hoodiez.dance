@@ -28,6 +28,8 @@ export interface ClassInfo {
   flyerType: "image" | "video";
   /** Still image for a video flyer and for link previews. */
   poster: string;
+  /** Set once "End class" has added this class to the past gallery. */
+  archived?: boolean;
 }
 
 export interface PastClass {
@@ -91,6 +93,16 @@ export const DEFAULT_PAST: PastClass[] = [
     poster: "/past/nessa.jpg",
   },
 ];
+
+/** The gallery card for a class that has ended. */
+export const pastCardFor = (c: ClassInfo): PastClass => ({
+  title: `${c.song} — ${c.artist}`,
+  date: longDateLabel(c),
+  credit: c.venue,
+  media: c.flyer,
+  mediaType: c.flyerType,
+  poster: c.poster,
+});
 
 // ── Display formats ──
 
