@@ -12,7 +12,7 @@ import * as Option from "effect/Option";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import { GetCheckoutSession, GetCheckoutSessionHttp } from "./get-checkout-session.ts";
-import { addToNotifyList, appendRegistration, markPaid } from "./registrations.ts";
+import { addToNotifyList, appendRegistration, markPaid, type Registration } from "./registrations.ts";
 import type { SheetsCredentials } from "./sheets.ts";
 
 // Current class. Update these when a new class opens (see templates/README.md).
@@ -38,6 +38,16 @@ const MAX_EMAIL_LENGTH = 254; // RFC 5321
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (body: unknown, status = 200) => HttpServerResponse.jsonUnsafe(body, { status });
+
+// The request as a URL. Falls back to the site root if it can't be parsed.
+const requestUrl = Effect.map(HttpServerRequest.HttpServerRequest, (request) =>
+  Option.getOrElse(HttpServerRequest.toURL(request), () => new URL("https://hoodiez.dance/")),
+);
+
+const jsonBody = Effect.flatMap(
+  HttpServerRequest.HttpServerRequest,
+  (request) => request.json as Effect.Effect<Record<string, unknown>, unknown>,
+);
 
 export default Cloudflare.Worker(
   "Site",
@@ -91,8 +101,7 @@ export default Cloudflare.Worker(
     );
 
     const checkout = Effect.gen(function* () {
-      const request = yield* HttpServerRequest.HttpServerRequest;
-      const body = (yield* request.json) as Record<string, any>;
+      const body = yield* jsonBody;
 
       // Honeypot: only bots fill this hidden field. Pretend success.
       if (body._hp) return json({ url: "/thanks.html" });
@@ -113,12 +122,11 @@ export default Cloudflare.Worker(
       // signature (too large for Stripe metadata) and PII land in the sheet.
       // Status starts "pending"; the webhook marks it paid.
       const registrationId = crypto.randomUUID();
-      yield* appendRegistration(sheets, { ...body, registrationId } as any);
+      // Every field was checked above.
+      const registration = { ...body, registrationId } as Registration;
+      yield* appendRegistration(sheets, registration);
 
-      const origin = Option.match(HttpServerRequest.toURL(request), {
-        onNone: () => "https://hoodiez.dance",
-        onSome: (url) => url.origin,
-      });
+      const { origin } = yield* requestUrl;
       const session = yield* createCheckout({
         // Card only. `allowed_payment_method_types` only filters Stripe's
         // dynamic list and still showed Klarna/bank via Link. The generated
@@ -126,7 +134,7 @@ export default Cloudflare.Worker(
         ...({ payment_method_types: ["card"] } as {}),
         // Link adds its own Bank and Klarna options on top of card-only.
         wallet_options: { link: { display: "never" } },
-        customer_email: body.email,
+        customer_email: registration.email,
         line_items: [
           {
             price_data: {
@@ -152,8 +160,7 @@ export default Cloudflare.Worker(
     );
 
     const notify = Effect.gen(function* () {
-      const request = yield* HttpServerRequest.HttpServerRequest;
-      const body = (yield* request.json) as Record<string, any>;
+      const body = yield* jsonBody;
       if (body._hp) return json({ ok: true });
 
       const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -170,23 +177,16 @@ export default Cloudflare.Worker(
     );
 
     const verifySession = Effect.gen(function* () {
-      const request = yield* HttpServerRequest.HttpServerRequest;
-      const sessionId = Option.flatMap(HttpServerRequest.toURL(request), (url) =>
-        Option.fromNullishOr(url.searchParams.get("session_id")),
-      );
-      if (Option.isNone(sessionId)) return json({ verified: false }, 400);
-      const session = yield* getCheckout({ session: sessionId.value });
+      const sessionId = (yield* requestUrl).searchParams.get("session_id");
+      if (!sessionId) return json({ verified: false }, 400);
+      const session = yield* getCheckout({ session: sessionId });
       return json({ verified: session.payment_status === "paid" });
     }).pipe(Effect.catchCause(() => Effect.succeed(json({ verified: false }, 400))));
 
     return {
       fetch: Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
-        const path = Option.match(HttpServerRequest.toURL(request), {
-          onNone: () => "",
-          onSome: (url) => url.pathname,
-        });
-        const route = `${request.method} ${path}`;
+        const route = `${request.method} ${(yield* requestUrl).pathname}`;
         if (route === "POST /api/checkout") return yield* checkout;
         if (route === "POST /api/notify") return yield* notify;
         if (route === "GET /api/verify-session") return yield* verifySession;

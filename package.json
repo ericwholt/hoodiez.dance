@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "alchemy deploy --stage prod",
+    "deploy": "SITE_DOMAIN=hoodiez.dance alchemy deploy --stage prod",
     "deploy:dev": "alchemy deploy --stage dev",
     "typecheck": "tsc --noEmit"
   },

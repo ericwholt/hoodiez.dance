@@ -22,28 +22,28 @@ bun node_modules/alchemy/bin/alchemy.js profile edit --add Cloudflare --add Stri
 Then put the Google values in `.env` (see `.env.example`) and deploy:
 
 ```bash
-bun run deploy:dev   # test stage on a workers.dev URL; use a Stripe test key
-bun run deploy       # prod stage
+bun run deploy:dev   # test stage, workers.dev URL only; use a Stripe test key
+bun run deploy       # prod stage on hoodiez.dance
 ```
 
 Pushes to `main` deploy `prod` through `.github/workflows/deploy.yml`. It needs
 the repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STRIPE_API_KEY`
-and the three Google values, plus a `SITE_DOMAIN` repo variable. The Cloudflare
-token needs write access to Workers Scripts, Workers Routes, Secrets Store, DNS
-and Dynamic Redirects.
+and the three Google values. The Cloudflare token needs write access to Workers
+Scripts, Workers Routes, Secrets Store, DNS and Dynamic Redirects.
 
 Alchemy keeps its deploy state in a small `alchemy-state-store` Worker on the
 Cloudflare account. That Worker uses Secrets Store, which works on the free plan.
 
 ## Moving from Vercel (one time)
 
-1. Deploy with `SITE_DOMAIN` empty. Test the `workers.dev` URL with a Stripe
-   test key first if you can.
+1. Test with `bun run deploy:dev` and a Stripe test key.
 2. Add `hoodiez.dance` to Cloudflare (Free plan). Cloudflare imports the current
    DNS records. At Namecheap, change the nameservers to the two Cloudflare gives you.
 3. When the zone is active, delete the old Vercel `A`/`CNAME` records for
-   `hoodiez.dance` and `www`. Set `SITE_DOMAIN=hoodiez.dance` and deploy again.
-   Alchemy attaches the domain and 301-redirects `www` to the apex domain.
+   `hoodiez.dance` and `www`. Switch the Alchemy profile to the live Stripe key
+   and run `bun run deploy`. Alchemy attaches the domain and 301-redirects `www`
+   to the apex domain.
 4. In the Stripe dashboard, delete the old webhook that points at Vercel's
    `/api/webhook`. Alchemy created a new one, and its secret is already bound.
-5. Disconnect the Vercel project.
+5. Disconnect the Vercel project. Then delete the dev stage with
+   `bun node_modules/alchemy/bin/alchemy.js destroy --stage dev`.
