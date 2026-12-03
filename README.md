@@ -4,7 +4,9 @@ One Cloudflare Worker on the free plan. It serves `public/` as static files and
 handles `/api/*` with Effect. `alchemy.run.ts` (Alchemy v2) deploys it and also
 creates the Stripe webhook and a restricted Stripe key for the Worker.
 
-- `src/worker.ts`: routes (`/api/checkout`, `/api/notify`, `/api/verify-session`, `/api/webhook`) and the current class details
+- `src/worker.ts`: the home page and routes (`/api/checkout`, `/api/notify`, `/api/verify-session`, `/api/webhook`)
+- `src/class-info.ts`: the class fields, stored in a KV namespace (`src/content.ts`). Defaults apply until the admin page saves a class.
+- `public/_pages/`: the home page for each class status (`open`, `wrapped`, `standby`). `src/render.ts` fills the `data-slot` parts from KV.
 - `src/registrations.ts`: Google Sheet layout
 - `src/sheets.ts`: Google Sheets REST client
 - `public/_headers`: security headers for static files

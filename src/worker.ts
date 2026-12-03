@@ -11,19 +11,22 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
+import { WorkerEnvironment } from "alchemy/Workers/WorkerEnvironment";
+import {
+  type ClassInfo,
+  type PastClass,
+  CLASS_KEY,
+  DEFAULT_CLASS,
+  DEFAULT_PAST,
+  PAST_KEY,
+  className,
+  paymentDescription,
+} from "./class-info.ts";
+import { Content } from "./content.ts";
 import { GetCheckoutSession, GetCheckoutSessionHttp } from "./get-checkout-session.ts";
 import { addToNotifyList, appendRegistration, markPaid, type Registration } from "./registrations.ts";
+import { renderPage } from "./render.ts";
 import type { SheetsCredentials } from "./sheets.ts";
-
-// Current class. Update these when a new class opens (see templates/README.md).
-const CLASS = {
-  name: "Drip - ATEEZ K-Pop Dance Class",
-  description:
-    "Drip - ATEEZ K-Pop dance class with Hoodiez. Beg/Int, all levels welcome, ages 13+.",
-  paymentDescription:
-    "Drip - ATEEZ K-Pop Dance Class | Fri, Dec 4, 2026, 7-8 PM | Moveir Dance Studio | 2485 Burlingame Ave SW, Wyoming, MI",
-  priceCents: 1500,
-};
 
 const REQUIRED_FIELDS = [
   "dancerFirstName", "dancerLastName",
@@ -59,7 +62,8 @@ export default Cloudflare.Worker(
       assets: {
         directory: "./public",
         notFoundHandling: "404-page" as const,
-        runWorkerFirst: ["/api/*"],
+        // "/" is filled in from KV; /_pages holds the raw templates.
+        runWorkerFirst: ["/api/*", "/", "/_pages/*"],
       },
       domain: Option.match(domain, {
         onNone: () => undefined,
@@ -73,6 +77,15 @@ export default Cloudflare.Worker(
       privateKey: yield* Config.Redacted("GOOGLE_PRIVATE_KEY"),
       sheetId: yield* Config.String("GOOGLE_SHEET_ID"),
     };
+
+    const content = yield* Cloudflare.KV.ReadNamespace(Content);
+    // KV caches reads at the edge for 60s, so edits show up within a minute.
+    const currentClass = content
+      .get<ClassInfo>(CLASS_KEY, { type: "json", cacheTtl: 60 })
+      .pipe(Effect.map((c) => c ?? DEFAULT_CLASS));
+    const pastClasses = content
+      .get<PastClass[]>(PAST_KEY, { type: "json", cacheTtl: 60 })
+      .pipe(Effect.map((p) => p ?? DEFAULT_PAST));
 
     const createCheckout = yield* Stripe.CreateCheckoutSession();
     const getCheckout = yield* GetCheckoutSession();
@@ -105,6 +118,9 @@ export default Cloudflare.Worker(
 
       // Honeypot: only bots fill this hidden field. Pretend success.
       if (body._hp) return json({ url: "/thanks.html" });
+
+      const cls = yield* currentClass;
+      if (cls.status !== "open") return json({ error: "Registration for this class has closed." }, 400);
 
       for (const field of REQUIRED_FIELDS) {
         if (!body[field] && body[field] !== 0) {
@@ -139,13 +155,13 @@ export default Cloudflare.Worker(
           {
             price_data: {
               currency: "usd",
-              product_data: { name: CLASS.name, description: CLASS.description },
-              unit_amount: CLASS.priceCents,
+              product_data: { name: className(cls), description: `${className(cls)} with Hoodiez. ${cls.level}, ages ${cls.ages}.` },
+              unit_amount: cls.priceCents,
             },
             quantity: 1,
           },
         ],
-        payment_intent_data: { description: CLASS.paymentDescription },
+        payment_intent_data: { description: paymentDescription(cls) },
         mode: "payment",
         success_url: `${origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/#register`,
@@ -183,10 +199,33 @@ export default Cloudflare.Worker(
       return json({ verified: session.payment_status === "paid" });
     }).pipe(Effect.catchCause(() => Effect.succeed(json({ verified: false }, 400))));
 
+    // Static files the Worker serves itself (the templates and the 404 page).
+    const asset = (path: string) =>
+      Effect.gen(function* () {
+        const env = yield* WorkerEnvironment;
+        const { origin } = yield* requestUrl;
+        return (yield* Effect.promise(() => env.ASSETS.fetch(new URL(path, origin)))) as Response;
+      });
+
+    const homePage = Effect.gen(function* () {
+      const [cls, past] = yield* Effect.all([currentClass, pastClasses], { concurrency: 2 });
+      const template = yield* asset(`/_pages/${cls.status}`);
+      const { origin } = yield* requestUrl;
+      return HttpServerResponse.fromWeb(renderPage(template, cls, past, origin));
+    }).pipe(Effect.orDie); // KV unreachable: a 500 beats showing a stale class.
+
+    const notFoundPage = Effect.gen(function* () {
+      const page = yield* asset("/404");
+      return HttpServerResponse.fromWeb(new Response(page.body, { status: 404, headers: page.headers }));
+    });
+
     return {
       fetch: Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
-        const route = `${request.method} ${(yield* requestUrl).pathname}`;
+        const { pathname } = yield* requestUrl;
+        if (pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return yield* homePage;
+        if (pathname.startsWith("/_pages/")) return yield* notFoundPage;
+        const route = `${request.method} ${pathname}`;
         if (route === "POST /api/checkout") return yield* checkout;
         if (route === "POST /api/notify") return yield* notify;
         if (route === "GET /api/verify-session") return yield* verifySession;
@@ -194,6 +233,11 @@ export default Cloudflare.Worker(
       }),
     };
   }).pipe(
-    Effect.provide([Stripe.CreateCheckoutSessionHttp, GetCheckoutSessionHttp, Stripe.ConsumeEventsLive]),
+    Effect.provide([
+      Stripe.CreateCheckoutSessionHttp,
+      GetCheckoutSessionHttp,
+      Stripe.ConsumeEventsLive,
+      Cloudflare.KV.ReadNamespaceBinding,
+    ]),
   ),
 );

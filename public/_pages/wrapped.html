@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>It's Me - ILLIT K-Pop Dance Class (Finished) - Hoodiez</title>
-  <meta name="description" content="The It's Me - ILLIT K-pop dance class on May 28, 2026 has wrapped. Thanks for dancing with Hoodiez! Check back soon for the next class.">
+  <title data-slot="title">It's Me - ILLIT K-Pop Dance Class (Finished) - Hoodiez</title>
+  <meta data-slot="meta-description" name="description" content="The It's Me - ILLIT K-pop dance class on May 28, 2026 has wrapped. Thanks for dancing with Hoodiez! Check back soon for the next class.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,7 +334,7 @@
 
 <div class="container">
 
-  <h1 class="visually-hidden">It's Me &mdash; ILLIT K-Pop Dance Class &mdash; this class has finished</h1>
+  <h1 class="visually-hidden" data-slot="heading">It's Me &mdash; ILLIT K-Pop Dance Class &mdash; this class has finished</h1>
 
   <!-- Class-over banner -->
   <div class="ended-banner fade-up" role="status">
@@ -345,10 +345,10 @@
   <!-- Hero: the flyer, stamped now that the class is over -->
   <header class="hero fade-up">
     <div class="hero__media">
-      <video class="hero__flyer" src="/hero.mp4" poster="/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="K-pop dance class flyer for It's Me - ILLIT"></video>
+      <video class="hero__flyer" data-slot="flyer" src="/hero.mp4" poster="/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="K-pop dance class flyer for It's Me - ILLIT"></video>
       <div class="stamp" role="img" aria-label="Class wrapped, this class is finished">
         <span class="stamp__main">CLASS<br>WRAPPED</span>
-        <span class="stamp__sub">MAY 28, 2026 &middot; THAT'S A WRAP</span>
+        <span class="stamp__sub" data-slot="stamp-date">MAY 28, 2026 &middot; THAT'S A WRAP</span>
       </div>
     </div>
   </header>
@@ -357,23 +357,23 @@
   <div class="chips fade-up">
     <span class="chip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Thu, May 28, 2026
+      <span data-slot="date">Thu, May 28, 2026</span>
     </span>
     <span class="chip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      7 PM - 8 PM
+      <span data-slot="time">7 PM - 8 PM</span>
     </span>
     <span class="chip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Wyoming, MI
+      <span data-slot="city">Wyoming, MI</span>
     </span>
     <span class="chip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      Ages 13+
+      <span data-slot="ages">Ages 13+</span>
     </span>
     <span class="chip chip--green">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-      15
+      <span data-slot="price-number">15</span>
     </span>
   </div>
 
@@ -390,14 +390,14 @@
 
   <!-- Description: what the class was -->
   <section class="description fade-up">
-    <p>This was our <span class="highlight">K-Pop Dance Class</span> learning the choreo to <span class="highlight">It's Me &mdash; ILLIT</span>, taught by <span class="highlight">Isabella Icelene</span> of the K-pop cover group <span class="highlight">Hoodiez</span>.</p>
+    <div data-slot="description" style="display:contents"><p>This was our <span class="highlight">K-Pop Dance Class</span> learning the choreo to <span class="highlight">It's Me &mdash; ILLIT</span>, taught by <span class="highlight">Isabella Icelene</span> of the K-pop cover group <span class="highlight">Hoodiez</span>.</p></div>
     <p>Missed it? The next class is on the way.</p>
   </section>
 
   <!-- Closed registration (collapsed: no dead form) -->
   <section class="closed-card fade-up" id="register">
     <h2 class="closed-card__title">Registration Closed</h2>
-    <p class="closed-card__text">Registration for <strong>It's Me &mdash; ILLIT</strong> has closed. Want in on the next one? See what's coming up, or follow along so you hear about it first.</p>
+    <p class="closed-card__text">Registration for <strong data-slot="song-artist">It's Me &mdash; ILLIT</strong> has closed. Want in on the next one? See what's coming up, or follow along so you hear about it first.</p>
     <div class="closed-card__actions">
       <a class="cta-btn" href="/">See What's Next &rarr;</a>
       <a class="closed-card__ig" href="https://www.instagram.com/hoodiez.workshop/" target="_blank" rel="noopener">
