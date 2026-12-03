@@ -37,7 +37,7 @@ const layout = (title: string, who: string, body: string) => `<!doctype html>
   .btn:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--teal); }
   .btn.ghost { background:transparent; color:var(--mint); border-color:var(--mint); box-shadow:3px 3px 0 var(--ink); }
   .live .btn.ghost { color:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 var(--teal); }
-  .link { font:600 14px 'Outfit',sans-serif; color:var(--mintl); text-underline-offset:3px; margin-right:auto; }
+  .btn.quiet { background:transparent; color:var(--mintl); border:2px solid var(--teal); box-shadow:none; padding:12px 13px; }
   .btn.cream { background:var(--cream); }
   .card { background:var(--mid); border-radius:8px; padding:16px; margin-bottom:16px; }
   .live { display:flex; gap:14px; align-items:center; background:var(--cream); color:var(--ink); border-radius:8px; padding:14px; margin-bottom:16px; flex-wrap:wrap; }
@@ -142,7 +142,7 @@ export const classFormPage = (who: string, c: ClassInfo, opts: { isNew: boolean;
     <label><span>Preview image <small>needed for a video flyer; used for link previews</small></span>
       <input type="file" name="poster" accept="image/*"></label>
     <div class="foot">
-      <a class="link" href="/">Cancel</a>
+      <a class="btn quiet" href="/">CANCEL</a>
       <button class="btn ghost" formaction="/preview" formtarget="_blank">PREVIEW</button>
       <button class="btn">PUBLISH</button>
     </div>
