@@ -23,7 +23,7 @@ const layout = (title: string, who: string, body: string) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#050505; --mid:#30303c; --mint:#00fce4; --mintl:#c0fcf0; --cream:#fcf0c0; --teal:#6c9c9c; --input:#e6f2ff; --err:#ff8fa3; }
+  :root { --orange:#ff6600; --ink:#050505; --mid:#30303c; --mint:#00fce4; --mintl:#c0fcf0; --cream:#fcf0c0; --teal:#6c9c9c; --input:#e6f2ff; --err:#ff8fa3; }
   * { box-sizing:border-box; margin:0; }
   body { background:var(--ink); color:#fff; font:15px/1.45 'Outfit',system-ui,sans-serif; padding:16px; }
   main { max-width:760px; margin:0 auto; }
@@ -37,7 +37,7 @@ const layout = (title: string, who: string, body: string) => `<!doctype html>
   .btn:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--teal); }
   .btn.ghost { background:transparent; color:var(--mint); border-color:var(--mint); box-shadow:3px 3px 0 var(--ink); }
   .live .btn.ghost { color:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 var(--teal); }
-  .btn.quiet { background:transparent; color:var(--mintl); border:2px solid var(--teal); box-shadow:none; padding:12px 13px; }
+  .btn.orange { background:var(--orange); color:var(--ink); }
   .btn.cream { background:var(--cream); }
   .card { background:var(--mid); border-radius:8px; padding:16px; margin-bottom:16px; }
   .live { display:flex; gap:14px; align-items:center; background:var(--cream); color:var(--ink); border-radius:8px; padding:14px; margin-bottom:16px; flex-wrap:wrap; }
@@ -142,8 +142,8 @@ export const classFormPage = (who: string, c: ClassInfo, opts: { isNew: boolean;
     <label><span>Preview image <small>needed for a video flyer; used for link previews</small></span>
       <input type="file" name="poster" accept="image/*"></label>
     <div class="foot">
-      <a class="btn quiet" href="/">CANCEL</a>
-      <button class="btn ghost" formaction="/preview" formtarget="_blank">PREVIEW</button>
+      <a class="btn orange" href="/">CANCEL</a>
+      <button class="btn cream" formaction="/preview" formtarget="_blank">PREVIEW</button>
       <button class="btn">PUBLISH</button>
     </div>
   </form>`,
