@@ -39,11 +39,14 @@ Cloudflare account. That Worker uses Secrets Store, which works on the free plan
 1. Test with `bun run deploy:dev` and a Stripe test key.
 2. Add `hoodiez.dance` to Cloudflare (Free plan). Cloudflare imports the current
    DNS records. At Namecheap, change the nameservers to the two Cloudflare gives you.
-3. When the zone is active, delete the old Vercel `A`/`CNAME` records for
-   `hoodiez.dance` and `www`. Switch the Alchemy profile to the live Stripe key
-   and run `bun run deploy`. Alchemy attaches the domain and 301-redirects `www`
-   to the apex domain.
-4. In the Stripe dashboard, delete the old webhook that points at Vercel's
-   `/api/webhook`. Alchemy created a new one, and its secret is already bound.
-5. Disconnect the Vercel project. Then delete the dev stage with
+3. Delete the dev stage while the profile still has the test Stripe key (its
+   Stripe webhook and key only exist in test mode):
    `bun node_modules/alchemy/bin/alchemy.js destroy --stage dev`.
+4. When the zone is active, write down the Vercel `A`/`CNAME` records for
+   `hoodiez.dance` and `www`, then delete them. Switch the Alchemy profile to
+   the live Stripe key and run `bun run deploy`. Alchemy attaches the domain and
+   301-redirects `www` to the apex domain. If the deploy fails, add the Vercel
+   records back. Vercel keeps serving the old site until `main` changes.
+5. In the Stripe dashboard, delete the old webhook that points at Vercel's
+   `/api/webhook`. Alchemy created a new one, and its secret is already bound.
+6. Disconnect the Vercel project.

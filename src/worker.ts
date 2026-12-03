@@ -7,6 +7,7 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Stripe from "@alchemy.run/stripe";
 import * as Config from "effect/Config";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
@@ -44,10 +45,19 @@ const requestUrl = Effect.map(HttpServerRequest.HttpServerRequest, (request) =>
   Option.getOrElse(HttpServerRequest.toURL(request), () => new URL("https://hoodiez.dance/")),
 );
 
-const jsonBody = Effect.flatMap(
-  HttpServerRequest.HttpServerRequest,
-  (request) => request.json as Effect.Effect<Record<string, unknown>, unknown>,
+/** The request body was not a JSON object. Handlers answer 400. */
+class BadBody extends Data.TaggedError("BadBody")<{}> {}
+
+const jsonBody = HttpServerRequest.HttpServerRequest.pipe(
+  Effect.flatMap((request) => request.json),
+  Effect.mapError(() => new BadBody()),
+  Effect.flatMap((body) =>
+    typeof body === "object" && body !== null && !Array.isArray(body)
+      ? Effect.succeed(body as Record<string, unknown>)
+      : Effect.fail(new BadBody()),
+  ),
 );
+const badBody = () => Effect.succeed(json({ error: "Invalid request body." }, 400));
 
 export default Cloudflare.Worker(
   "Site",
@@ -111,6 +121,9 @@ export default Cloudflare.Worker(
           return json({ error: `Missing required field: ${field}` }, 400);
         }
       }
+      if (body.liabilityAgreed !== true || body.medicalAgreed !== true || body.photoAgreed !== true) {
+        return json({ error: "All waivers must be agreed to" }, 400);
+      }
       if (typeof body.signature !== "string" || !body.signature.startsWith("data:image/")) {
         return json({ error: "Invalid signature" }, 400);
       }
@@ -154,6 +167,7 @@ export default Cloudflare.Worker(
       });
       return json({ url: session.url });
     }).pipe(
+      Effect.catchTag("BadBody", badBody),
       Effect.catchCause((cause) =>
         Effect.as(Effect.logError("Checkout error", cause), json({ error: "Failed to create checkout session" }, 500)),
       ),
@@ -171,6 +185,7 @@ export default Cloudflare.Worker(
       yield* addToNotifyList(sheets, email);
       return json({ ok: true });
     }).pipe(
+      Effect.catchTag("BadBody", badBody),
       Effect.catchCause((cause) =>
         Effect.as(Effect.logError("Notify error", cause), json({ error: "Could not add you right now. Please try again." }, 500)),
       ),
