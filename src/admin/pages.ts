@@ -35,7 +35,9 @@ const layout = (title: string, who: string, body: string) => `<!doctype html>
   .btn { display:inline-block; border:3px solid var(--ink); background:var(--mint); color:var(--ink); font:10px/1 'Press Start 2P',monospace;
          padding:11px 12px; box-shadow:3px 3px 0 var(--teal); cursor:pointer; text-decoration:none; white-space:nowrap; }
   .btn:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--teal); }
-  .btn.ghost { background:var(--mid); color:#fff; }
+  .btn.ghost { background:transparent; color:var(--mint); border-color:var(--mint); box-shadow:3px 3px 0 var(--ink); }
+  .live .btn.ghost { color:var(--ink); border-color:var(--ink); box-shadow:3px 3px 0 var(--teal); }
+  .link { font:600 14px 'Outfit',sans-serif; color:var(--mintl); text-underline-offset:3px; margin-right:auto; }
   .btn.cream { background:var(--cream); }
   .card { background:var(--mid); border-radius:8px; padding:16px; margin-bottom:16px; }
   .live { display:flex; gap:14px; align-items:center; background:var(--cream); color:var(--ink); border-radius:8px; padding:14px; margin-bottom:16px; flex-wrap:wrap; }
@@ -140,7 +142,7 @@ export const classFormPage = (who: string, c: ClassInfo, opts: { isNew: boolean;
     <label><span>Preview image <small>needed for a video flyer; used for link previews</small></span>
       <input type="file" name="poster" accept="image/*"></label>
     <div class="foot">
-      <a class="btn ghost" href="/">CANCEL</a>
+      <a class="link" href="/">Cancel</a>
       <button class="btn ghost" formaction="/preview" formtarget="_blank">PREVIEW</button>
       <button class="btn">PUBLISH</button>
     </div>
