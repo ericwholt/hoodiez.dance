@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     const verified = session.payment_status === 'paid';
-    return res.status(200).json({ verified });
+    return res.status(200).json({ verified, classId: verified ? session.metadata?.classId ?? null : null });
   } catch (err) {
     return res.status(400).json({ verified: false });
   }

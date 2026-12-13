@@ -21,6 +21,9 @@ cp templates/class-registration.html public/index.html
 #   then edit public/index.html: title/meta, hero (public/hero.mp4 + hero.jpg),
 #   info chips (date/time/location/price), description, and the $ amount in
 #   both the submit button and api/checkout.js.
+#   Set a unique classId in the form's JSON payload (e.g. angel-bite-txt-2026-12-16).
+#   Match it in api/checkout.js (CLASS_ID) and public/thanks.html (data.classId),
+#   and update the confirmation date. Old forms without the matching ID are closed.
 
 # Back to the default "no class" page:
 cp templates/standby.html public/index.html

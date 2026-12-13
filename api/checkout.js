@@ -14,6 +14,8 @@ const REQUIRED_ENV = [
   'GOOGLE_SHEET_ID',
 ];
 
+const CLASS_ID = 'angel-bite-txt-2026-12-16';
+
 const REQUIRED_FIELDS = [
   'dancerFirstName', 'dancerLastName',
   'signerRole', 'signerFirstName', 'signerLastName', 'signerRelationship',
@@ -125,6 +127,11 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ url: 'https://hoodiez.dance/thanks.html' });
     }
 
+    // An older tab may still show registration for the previous class.
+    if (body.classId !== CLASS_ID) {
+      return res.status(409).json({ error: 'Class registration closed. Refresh to see the current class.' });
+    }
+
     for (const field of REQUIRED_FIELDS) {
       if (!body[field] && body[field] !== 0) {
         return res.status(400).json({ error: `Missing required field: ${field}` });
@@ -184,8 +191,8 @@ module.exports = async function handler(req, res) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: "Depends - XG K-Pop Dance Class",
-              description: "Depends - XG K-Pop dance class with Hoodiez. Beg/Int, all levels welcome, ages 13+.",
+              name: "Angel Bite - TXT K-Pop Dance Class",
+              description: "Angel Bite - TXT K-Pop dance class with Hoodiez. Beg/Int, all levels welcome, ages 13+.",
             },
             unit_amount: 1500,
           },
@@ -193,13 +200,13 @@ module.exports = async function handler(req, res) {
         },
       ],
       payment_intent_data: {
-        description: "Depends - XG K-Pop Dance Class | Fri, Dec 11, 2026, 7-8 PM | Moveir Dance Studio | 2485 Burlingame Ave SW, Wyoming, MI",
+        description: "Angel Bite - TXT K-Pop Dance Class | Wed, Dec 16, 2026, 6-7 PM | Moveir Dance Studio | 2485 Burlingame Ave SW, Wyoming, MI",
       },
       mode: 'payment',
       success_url: 'https://hoodiez.dance/thanks.html?session_id={CHECKOUT_SESSION_ID}',
       cancel_url: 'https://hoodiez.dance/#register',
-      // Only the registrationId is sent to Stripe; PII stays in our sheet.
-      metadata: { registrationId },
+      // Keep the confirmation tied to the class purchased.
+      metadata: { registrationId, classId: CLASS_ID },
     });
 
     return res.status(200).json({ url: session.url });
